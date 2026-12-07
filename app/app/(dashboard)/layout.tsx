@@ -27,10 +27,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   return (
-    <div className="min-h-screen bg-muted/20">
+    <div className="min-h-screen bg-muted/30">
       <Sidebar name={profile?.full_name ?? null} email={profile?.email ?? user.email ?? ''} />
-      <div className="lg:pl-64">
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
+      <div className="lg:pl-[260px]">
+        <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 lg:px-10 lg:py-10">
+          <div className="animate-fade-up">{children}</div>
+        </main>
       </div>
     </div>
   );

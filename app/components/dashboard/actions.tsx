@@ -35,7 +35,7 @@ export function GenerateButton({ matchId }: { matchId: string }) {
   }
 
   return (
-    <Button size="sm" onClick={onClick} disabled={busy}>
+    <Button size="sm" variant="secondary" onClick={onClick} disabled={busy}>
       {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wand2 className="h-3.5 w-3.5" />}
       Generate
     </Button>

@@ -29,7 +29,6 @@ import {
   CardTitle,
   Input,
   Label,
-  Progress,
   Select,
   Switch,
 } from '@/components/ui';
@@ -152,20 +151,33 @@ export function OnboardingWizard({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Set up your pipeline</h1>
-        <p className="text-sm text-muted-foreground">Three short steps. Nothing is submitted anywhere without your approval.</p>
-      </div>
+      <header>
+        <p className="eyebrow">Setup · 3 steps</p>
+        <h1 className="mt-2.5 font-display text-4xl leading-none tracking-tight sm:text-5xl">
+          Let&apos;s get you set up.
+        </h1>
+        <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
+          Three short steps. Nothing is submitted anywhere without your approval.
+        </p>
+      </header>
 
-      <div className="space-y-2">
-        <Progress value={step === 1 ? 33 : step === 2 ? 66 : 100} />
-        <div className="flex justify-between text-xs text-muted-foreground">
-          {STEPS.map((label, index) => (
-            <span key={label} className={index + 1 <= step ? 'font-medium text-foreground' : ''}>
-              {index + 1}. {label}
-            </span>
-          ))}
-        </div>
+      <div className="flex items-start gap-2">
+        {STEPS.map((label, index) => (
+          <div key={label} className="flex-1">
+            <div
+              className={`h-1 rounded-full transition-colors duration-300 ${
+                index + 1 <= step ? 'bg-accent-strong' : 'bg-border'
+              }`}
+            />
+            <p
+              className={`mt-2 font-mono text-[9px] uppercase tracking-[0.14em] ${
+                index + 1 <= step ? 'text-foreground' : 'text-muted-foreground/70'
+              }`}
+            >
+              0{index + 1} · {label}
+            </p>
+          </div>
+        ))}
       </div>
 
       {step === 1 ? (
@@ -197,7 +209,9 @@ export function OnboardingWizard({
                 if (file) void upload(file);
               }}
               className={`flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors ${
-                dragging ? 'border-primary bg-accent' : 'hover:border-primary/60'
+                dragging
+                  ? 'border-accent-strong bg-accent/40'
+                  : 'border-border hover:border-accent-strong/50 hover:bg-muted/40'
               }`}
             >
               {busy ? (
@@ -380,7 +394,7 @@ export function OnboardingWizard({
                 <Button variant="ghost" onClick={() => setStep(1)}>
                   Back
                 </Button>
-                <Button onClick={() => setStep(3)}>Continue</Button>
+                <Button variant="accent" onClick={() => setStep(3)}>Continue</Button>
               </div>
             </CardContent>
           </Card>
@@ -420,7 +434,7 @@ export function OnboardingWizard({
               <Button variant="ghost" onClick={() => setStep(2)}>
                 Back
               </Button>
-              <Button onClick={finish} disabled={busy}>
+              <Button variant="accent" onClick={finish} disabled={busy}>
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 Enter dashboard
               </Button>

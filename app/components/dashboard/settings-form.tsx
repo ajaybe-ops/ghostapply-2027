@@ -149,7 +149,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Profile</CardTitle>
+          <CardTitle className="font-display text-xl font-normal">Profile</CardTitle>
           <CardDescription>Shown on generated applications and used to fill forms.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -174,7 +174,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Matching preferences</CardTitle>
+          <CardTitle className="font-display text-xl font-normal">Matching preferences</CardTitle>
           <CardDescription>These become the filter passed to the scorer.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -237,7 +237,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
             </div>
           </div>
 
-          <div className="space-y-3 rounded-lg border p-4">
+          <div className="space-y-3 rounded-xl border border-border/70 bg-background/50 p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium">Remote only</p>
@@ -245,7 +245,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
               </div>
               <Switch checked={remoteOnly} onCheckedChange={setRemoteOnly} label="Remote only" />
             </div>
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-3">
               <div>
                 <p className="text-sm font-medium">Require my approval</p>
                 <p className="text-xs text-muted-foreground">
@@ -257,7 +257,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
           </div>
 
           <div className="flex justify-end">
-            <Button onClick={save} disabled={busy}>
+            <Button variant="accent" onClick={save} disabled={busy}>
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Save changes
             </Button>
           </div>
@@ -266,7 +266,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Resume</CardTitle>
+          <CardTitle className="font-display text-xl font-normal">Resume</CardTitle>
           <CardDescription>
             Uploading a new resume replaces the primary one and clears the old embedding.
           </CardDescription>
@@ -292,9 +292,9 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         </CardContent>
       </Card>
 
-      <Card className="border-rose-200 dark:border-rose-900">
+      <Card className="border-rose-500/25">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-rose-700 dark:text-rose-400">
+          <CardTitle className="flex items-center gap-2 font-display text-xl font-normal text-rose-700 dark:text-rose-400">
             <ShieldAlert className="h-4 w-4" /> Danger zone
           </CardTitle>
           <CardDescription>
@@ -348,7 +348,7 @@ export function IntegrationsCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Integrations</CardTitle>
+        <CardTitle className="font-display text-xl font-normal">Integrations</CardTitle>
         <CardDescription>Keys are read from the server environment, never the browser.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">

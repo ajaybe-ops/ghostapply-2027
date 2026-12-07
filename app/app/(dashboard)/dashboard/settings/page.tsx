@@ -35,8 +35,11 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="eyebrow">Settings</p>
+        <h1 className="mt-2.5 font-display text-4xl leading-none tracking-tight sm:text-5xl">
+          Your rules.
+        </h1>
+        <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
           Control what the pipeline looks for and what it is allowed to do.
         </p>
       </div>

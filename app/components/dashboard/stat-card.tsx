@@ -13,18 +13,20 @@ export function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <Card>
-      <CardContent className="flex items-start justify-between p-5">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+    <Card className="card-hover overflow-hidden">
+      <CardContent className="p-5">
+        <div className="flex items-start justify-between gap-3">
+          <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
             {label}
           </p>
-          <p className="mt-2 text-2xl font-semibold tracking-tight">{value}</p>
-          {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-border/70 bg-background text-muted-foreground">
+            {icon}
+          </span>
         </div>
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent text-accent-foreground">
-          {icon}
-        </span>
+        <p className="mt-6 font-display text-[2.4rem] leading-none tracking-tight">{value}</p>
+        {hint ? (
+          <p className="mt-2 truncate text-[11px] text-muted-foreground">{hint}</p>
+        ) : null}
       </CardContent>
     </Card>
   );

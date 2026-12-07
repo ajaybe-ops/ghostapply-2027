@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { isSupabaseConfigured } from '@/lib/config';
 import { safeNext } from '@/lib/utils';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
+import { Alert, Button, Input, Label } from '@/components/ui';
 
 export function LoginForm({ next }: { next?: string }) {
   const router = useRouter();
@@ -38,58 +38,83 @@ export function LoginForm({ next }: { next?: string }) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">Welcome back</CardTitle>
-        <CardDescription>Sign in to see today&apos;s matches and pending approvals.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {!configured ? (
-          <div className="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-            <p className="font-medium text-amber-900 dark:text-amber-200">Supabase is not configured</p>
-            <p className="mt-1 text-xs text-amber-900/80 dark:text-amber-200/80">
-              Run <code className="rounded bg-black/10 px-1 dark:bg-white/10">pnpm setup:env</code>, add
-              your Supabase keys, then restart the dev server. See the README quick start.
-            </p>
-          </div>
-        ) : null}
-        <form onSubmit={onSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
-            />
-          </div>
-          <div className="space-y-1.5">
+    <div>
+      <p className="eyebrow">Account</p>
+      <h2 className="mt-3 font-display text-4xl leading-none tracking-tight">Welcome back.</h2>
+      <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
+        Today&apos;s matches and pending approvals are waiting.
+      </p>
+
+      {!configured ? (
+        <div className="mt-6">
+          <Alert title="Supabase is not configured" tone="warning">
+            Run{' '}
+            <code className="rounded bg-black/10 px-1 py-0.5 font-mono text-[11px] dark:bg-white/10">
+              pnpm setup:env
+            </code>
+            , add your project URL and keys, then restart the dev server. The README quick start
+            walks through it.
+          </Alert>
+        </div>
+      ) : null}
+
+      <form onSubmit={onSubmit} className="mt-7 space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            className="h-11"
+          />
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              minLength={8}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
+            <span className="text-[11px] text-muted-foreground">Minimum 8 characters</span>
           </div>
-          <Button type="submit" className="w-full" disabled={busy || !configured}>
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-            Sign in
-          </Button>
-        </form>
-        <p className="mt-5 text-center text-sm text-muted-foreground">
-          No account?{' '}
-          <Link href="/signup" className="font-medium text-primary hover:underline">
-            Create one
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            minLength={8}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            className="h-11"
+          />
+        </div>
+        <Button
+          type="submit"
+          variant="accent"
+          size="lg"
+          className="mt-1 w-full gap-2"
+          disabled={busy || !configured}
+        >
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+          Sign in
+          {!busy ? <ArrowRight className="h-4 w-4" /> : null}
+        </Button>
+      </form>
+
+      <div className="mt-7 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+          new here
+        </span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
+      <p className="mt-5 text-center text-[13px] text-muted-foreground">
+        No account?{' '}
+        <Link href="/signup" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+          Create one free
+        </Link>
+      </p>
+    </div>
   );
 }

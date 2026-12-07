@@ -2,10 +2,36 @@
 
 **A self-hosted job-search pipeline that runs for $0/month.**
 
+[![CI](https://github.com/ajaybe-ops/ghostapply-2027/actions/workflows/ci.yml/badge.svg)](https://github.com/ajaybe-ops/ghostapply-2027/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1f2937.svg)](LICENSE)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.12-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20pgvector-3ecf8e?logo=supabase&logoColor=white)](https://supabase.com)
+[![Cost](https://img.shields.io/badge/running%20cost-%240%2Fmonth-c8f26a)](docs/COSTS.md)
+
+<p align="center">
+  <a href="docs/screenshots/landing.png">
+    <img src="docs/screenshots/landing.png" alt="GhostApply 2027 landing page — warm paper background, editorial serif headline, and a live pipeline card showing scored job matches" width="100%">
+  </a>
+</p>
+
 GhostApply scrapes six free job boards, scores every listing against your resume, drafts a
 tailored cover letter using *only facts from your resume*, and submits applications through
 three tiers — with human approval on by default. It tracks replies over IMAP and feeds
 interview/rejection patterns back into the next scoring run.
+
+<details>
+<summary><strong>More screenshots</strong> — dashboard, application board, sign-in</summary>
+<br>
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard with weekly application chart, top matches and recent applications" width="100%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/applications.png" alt="Application board with draft, needs review, applied and viewed columns" width="49%">
+  <img src="docs/screenshots/login.png" alt="Split-screen sign-in page" width="49%">
+</p>
+<p align="center"><sub>Screenshots use seeded demo data. The UI ships in light and dark themes.</sub></p>
+</details>
 
 > **Honest limits.** There is no magic "apply to 500 jobs" button. Tier A (direct ATS
 > endpoints) breaks when a portal adds CSRF or CAPTCHA; Tier C (browser autofill) requires a
@@ -44,6 +70,9 @@ interview/rejection patterns back into the next scoring run.
 
 Dashboard pages: overview with weekly chart, job board with filters, ranked matches,
 drag-free Kanban of applications, onboarding wizard, settings + GDPR delete.
+
+The interface ships light and dark themes, uses local fonts (no external requests at runtime),
+and follows the token contract in [docs/DESIGN.md](docs/DESIGN.md).
 
 ---
 
