@@ -12,7 +12,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:web": "pnpm --filter @ghostapply/web dev",
-    "dev:worker": "python -m uvicorn app.main:app --reload --port 8001 --app-dir worker",
+    "dev:worker": "cd worker && python -m uvicorn app.main:app --reload --reload-dir app --port 8001",
+    "setup:env": "node scripts/setup-env.mjs",
     "build": "turbo run build",
     "start": "pnpm --filter @ghostapply/web start",
     "lint": "turbo run lint",
@@ -26,7 +27,7 @@
     "db:reset": "supabase db reset",
     "db:push": "supabase db push",
     "db:types": "supabase gen types typescript --local --schema public > packages/shared/src/types/database.ts",
-    "setup": "pnpm install && pnpm db:start && pnpm db:reset",
+    "setup": "pnpm install && pnpm setup:env",
     "clean": "turbo run clean && rimraf node_modules .turbo"
   },
   "devDependencies": {

@@ -1,5 +1,44 @@
 # Troubleshooting
 
+## `http://localhost:3000` refuses to connect
+
+1. Start from the **repository root**, not `app/`:
+
+   ```bash
+   pnpm dev
+   ```
+
+   You should see both `[dev] web http://localhost:3000` and
+   `[dev] worker http://127.0.0.1:8001`. If the script exits immediately, it prints the reason.
+
+2. `[dev] port 3000 is already in use` — an old dev server survived a Ctrl+C. Stop it:
+
+   ```powershell
+   netstat -ano | findstr :3000
+   taskkill /PID <pid> /T /F
+   ```
+
+   (macOS/Linux: `lsof -i :3000`, then `kill <pid>`.)
+
+3. The worker fails to start: create the venv and install its deps (once):
+
+   ```bash
+   cd worker
+   python -m venv .venv
+   .venv\Scripts\activate        # Windows
+   # source .venv/bin/activate   # macOS/Linux
+   pip install -e ".[dev]"
+   cd ..
+   pnpm dev
+   ```
+
+4. Run `pnpm setup:env` if `app/.env.local` / `worker/.env` are missing. The landing page works
+   without them, but sign-in needs the Supabase values. `http://localhost:3000/api/health` lists
+   every missing variable.
+
+5. First compile is slow (10–20 s). Watch the terminal for `Ready`; refreshing too early shows a
+   connection error.
+
 ## Boot & configuration
 
 ### `Missing required environment variables: SUPABASE_URL, …`

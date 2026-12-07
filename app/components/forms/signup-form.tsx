@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
+import { isSupabaseConfigured } from '@/lib/config';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 
 export function SignupForm() {
@@ -15,9 +16,14 @@ export function SignupForm() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const configured = isSupabaseConfigured();
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!configured) {
+      toast.error('Supabase is not configured yet. Run `pnpm setup:env`, then restart.');
+      return;
+    }
     setBusy(true);
     try {
       const supabase = createClient();
@@ -71,6 +77,15 @@ export function SignupForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {!configured ? (
+          <div className="mb-4 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+            <p className="font-medium text-amber-900 dark:text-amber-200">Supabase is not configured</p>
+            <p className="mt-1 text-xs text-amber-900/80 dark:text-amber-200/80">
+              Run <code className="rounded bg-black/10 px-1 dark:bg-white/10">pnpm setup:env</code>, add
+              your Supabase keys, then restart the dev server. See the README quick start.
+            </p>
+          </div>
+        ) : null}
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <Label htmlFor="name">Full name</Label>
@@ -106,7 +121,7 @@ export function SignupForm() {
             />
             <p className="text-xs text-muted-foreground">At least 8 characters.</p>
           </div>
-          <Button type="submit" className="w-full" disabled={busy}>
+          <Button type="submit" className="w-full" disabled={busy || !configured}>
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Create account
           </Button>
