@@ -1,0 +1,30 @@
+name: Daily digest
+
+# 08:00 UTC. Syncs replies, learns from outcomes, then emails the digest.
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ghostapply-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync IMAP, learn, send digest
+        env:
+          WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+        run: |
+          python scripts/worker_call.py /v1/autopilot \
+            --warm 18 \
+            --body '{"match": false, "digest": true, "imap": true, "learning": true}'

@@ -1,0 +1,3 @@
+-- Intentionally empty. Jobs are ingested by the worker, never seeded in prod.
+-- For local UI work you can insert fake rows here; they will be wiped by
+-- `supabase db reset`.

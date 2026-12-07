@@ -1,0 +1,88 @@
+# Render Blueprint — deploys the FastAPI worker only.
+# The Next.js app goes to Vercel (free Hobby) because a 60 s function limit is
+# fine for interactive routes; long scrapes run on GitHub Actions.
+#
+# Usage:
+#   1. Push this repo to GitHub.
+#   2. Render Dashboard → New → Blueprint → pick the repo.
+#   3. Fill the sync:false secrets (copy from worker/.env).
+#   4. After the first deploy, put the service URL in Vercel as WORKER_BASE_URL
+#      and use the same WORKER_SHARED_SECRET on both sides.
+services:
+  - type: web
+    name: ghostapply-worker
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: worker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: resumes
+      - key: WORKER_SHARED_SECRET
+        sync: false
+      - key: CREDENTIALS_ENCRYPTION_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: GEMINI_EMBED_MODEL
+        value: text-embedding-004
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: AI_PROVIDER_ORDER
+        value: gemini,groq,ollama
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: IMAP_HOST
+        value: imap.gmail.com
+      - key: IMAP_PORT
+        value: "993"
+      - key: IMAP_USER
+        sync: false
+      - key: IMAP_PASS
+        sync: false
+      # Fail-safe defaults: never auto-submit on a fresh deployment.
+      - key: HUMAN_APPROVAL_MODE
+        value: "true"
+      - key: APPLY_DRY_RUN
+        value: "true"
+      - key: TIER_C_ENABLED
+        value: "false"
+      - key: MAX_APPLICATIONS_PER_DAY
+        value: "30"
+      - key: DAILY_EMAIL_CAP
+        value: "90"
+      - key: LOG_LEVEL
+        value: info
+      - key: PLAYWRIGHT_HEADLESS
+        value: "true"

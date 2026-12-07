@@ -1,0 +1,46 @@
+name: Keep alive
+
+# Supabase free projects pause after 7 days without activity, and Render free
+# services sleep after 15 minutes. A trivial query + health ping every 3 days
+# keeps both awake without burning Actions minutes.
+on:
+  schedule:
+    - cron: "17 4 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Supabase REST ping
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "SUPABASE_URL secret not set — skipping"
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "Supabase responded $code"
+          test "$code" -lt 500
+
+      - name: Worker health ping
+        env:
+          WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
+        run: |
+          if [ -z "$WORKER_BASE_URL" ]; then
+            echo "WORKER_BASE_URL secret not set — skipping"
+            exit 0
+          fi
+          for attempt in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$WORKER_BASE_URL/health" || true)
+            echo "attempt $attempt → $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "worker did not wake; Render will start it on the next scrape run"

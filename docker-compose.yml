@@ -1,0 +1,74 @@
+# One-command local stack.
+#
+#   cp .env.example app/.env.local     # fill in Supabase + secrets
+#   cp .env.example worker/.env
+#   docker compose up --build
+#
+# For hot reload without Docker use: `pnpm install && pnpm dev`
+# (see README "Local development"). This file is for a reproducible,
+# production-shaped run: Next.js in dev mode against the containerised worker.
+name: ghostapply-2027
+
+services:
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    env_file:
+      - ./worker/.env
+    environment:
+      WORKER_PORT: "8001"
+      # Inside the compose network the app reaches the worker by service name.
+      APP_URL: http://web:3000
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4).status==200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  web:
+    image: node:20-bookworm-slim
+    working_dir: /repo
+    env_file:
+      - ./app/.env.local
+    environment:
+      NODE_ENV: development
+      WORKER_BASE_URL: http://worker:8001
+      NEXT_TELEMETRY_DISABLED: "1"
+    command: >
+      sh -c "corepack enable && corepack prepare pnpm@11.9.0 --activate &&
+             pnpm install --no-frozen-lockfile &&
+             pnpm --filter @ghostapply/web dev --hostname 0.0.0.0"
+    volumes:
+      - .:/repo
+      - ghostapply_node_modules:/repo/node_modules
+      - ghostapply_app_node_modules:/repo/app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      worker:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional: fully local AI. Enable with `docker compose --profile local-ai up`.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ghostapply_ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ghostapply_node_modules:
+  ghostapply_app_node_modules:
+  ghostapply_ollama:

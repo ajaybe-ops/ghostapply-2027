@@ -1,0 +1,37 @@
+name: Scrape and match
+
+# Every six hours. GitHub Actions is used instead of Vercel Cron because the
+# scrape + match run takes minutes and Hobby functions are capped at 60 s.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ghostapply-scrape
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    name: Scrape → score every user
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wake the worker and run the pipeline
+        env:
+          WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+        # Render free services sleep after 15 min; --warm polls /health first.
+        run: |
+          python scripts/worker_call.py /v1/autopilot \
+            --warm 18 \
+            --body '{"match": true, "digest": false, "imap": false, "learning": false}'
+
+      - name: Summary
+        if: always()
+        run: echo "Scrape finished with status ${{ job.status }} at $(date -u +%FT%TZ)"

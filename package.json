@@ -1,0 +1,39 @@
+{
+  "name": "ghostapply-2027",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GhostApply 2027 — a $0/month, self-hosted job discovery, matching and application pipeline.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "pnpm --filter @ghostapply/web dev",
+    "dev:worker": "python -m uvicorn app.main:app --reload --port 8001 --app-dir worker",
+    "build": "turbo run build",
+    "start": "pnpm --filter @ghostapply/web start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:worker": "python -m pytest worker/tests -q",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "db:types": "supabase gen types typescript --local --schema public > packages/shared/src/types/database.ts",
+    "setup": "pnpm install && pnpm db:start && pnpm db:reset",
+    "clean": "turbo run clean && rimraf node_modules .turbo"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "rimraf": "^6.0.1",
+    "supabase": "^2.0.0",
+    "turbo": "^2.3.3",
+    "typescript": "^5.6.3"
+  }
+}

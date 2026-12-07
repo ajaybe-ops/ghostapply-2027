@@ -1,0 +1,10 @@
+# `worker/` is intentionally absent: it is a Python service managed by uv/pip,
+# not a Node workspace package.
+packages:
+  - "app"
+  - "packages/*"
+
+# pnpm 11 blocks postinstall scripts by default. esbuild (Vitest/Vite) needs its
+# native binary set up, so allow that single dependency.
+allowBuilds:
+  esbuild: true
