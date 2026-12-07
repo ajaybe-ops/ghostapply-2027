@@ -96,7 +96,7 @@ flowchart LR
 
 ### Prerequisites
 
-- Node.js 20+ and `pnpm` 9+ (`corepack enable`)
+- Node.js 22.13+ (pnpm 11 needs the built-in `node:sqlite`) and `pnpm` 11 (`corepack enable`)
 - Python 3.11+ (3.12 recommended)
 - [Supabase CLI](https://supabase.com/docs/guides/cli) (optional if you paste SQL by hand)
 - Docker Desktop (optional, for `docker compose up`)
