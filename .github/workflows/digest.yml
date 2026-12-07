@@ -20,7 +20,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Until the repo secrets are set, skip instead of failing the schedule.
+      - name: Check configuration
+        id: config
+        env:
+          WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+        run: |
+          if [ -z "$WORKER_BASE_URL" ] || [ -z "$WORKER_SHARED_SECRET" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping: set WORKER_BASE_URL and WORKER_SHARED_SECRET in Settings -> Secrets -> Actions."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Sync IMAP, learn, send digest
+        if: steps.config.outputs.configured == 'true'
         env:
           WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
           WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
