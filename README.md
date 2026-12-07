@@ -339,7 +339,7 @@ Assumes one user, 4 scrapes/day, one daily digest, ≤30 applications/day.
 | Supabase (DB, auth, storage, pgvector) | 500 MB DB · 1 GB files · pauses after 7 days idle | **$0** |
 | Vercel Hobby (dashboard + API routes) | 100 GB bandwidth · 60 s functions | **$0** |
 | Render free web service (worker) | 750 h/month · sleeps after 15 min | **$0** |
-| GitHub Actions (scrape, digest, keep-alive) | 2,000 min/month private (≈360 used) | **$0** |
+| GitHub Actions (scrape, digest, keep-alive) | Unlimited on public · 2,000 min/month private (≈360 used) | **$0** |
 | Gemini API free tier | ~15 RPM · 1M tokens/day | **$0** |
 | Groq free tier | rate-limited fallback | **$0** |
 | Ollama (optional local fallback) | your CPU/GPU | **$0** |
