@@ -330,8 +330,10 @@ Detailed threat model: [docs/SECURITY.md](docs/SECURITY.md).
 
 Short version:
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ajaybe-ops/ghostapply-2027)
+
 1. **Supabase** → create project → run `supabase/migrations/0001_init.sql`.
-2. **Render** → New Blueprint → this repo → `infra/render.yaml` → fill worker secrets.
+2. **Render** → the button above (or New Blueprint → this repo) → fill worker secrets.
 3. **Vercel** → import repo → root directory `app` → add env vars → deploy.
 4. **GitHub Actions** → add repository secrets:
 
@@ -399,7 +401,7 @@ ghostapply-2027/
 ├─ packages/shared/         Types, Zod schemas, constants, FNV hash shared by both runtimes
 ├─ supabase/                Migration (tables, RLS, pgvector, storage), seed, config
 ├─ .github/workflows/       ci, scrape, digest, keep-alive
-├─ infra/render.yaml        Render Blueprint for the worker
+├─ render.yaml              Render Blueprint for the worker
 ├─ scripts/worker_call.py   Stdlib-only HMAC client used by Actions
 └─ docker-compose.yml       Worker + web (+ optional Ollama) in one command
 ```

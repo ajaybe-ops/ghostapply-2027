@@ -56,8 +56,10 @@ Target topology:
 > draft generation and reply sync need this worker.
 
 1. Push this repository to GitHub (private is fine).
-2. Render Dashboard → **New → Blueprint** → select the repo.
-3. Render reads `infra/render.yaml` and proposes `ghostapply-worker` (Docker, free).
+2. Render Dashboard → **New → Blueprint** → select the repo (or use the deploy button in the
+   README).
+3. Render reads `render.yaml` at the repository root and proposes `ghostapply-worker` (Docker,
+   free).
 4. Fill every `sync: false` secret:
 
    ```

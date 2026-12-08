@@ -10,7 +10,7 @@ const SECRET = process.env.WORKER_SHARED_SECRET ?? '';
  */
 function workerHint(): string {
   if (!process.env.WORKER_BASE_URL && process.env.NODE_ENV === 'production') {
-    return 'The Python worker is not deployed for this site yet. Deploy infra/render.yaml on Render, then set WORKER_BASE_URL and WORKER_SHARED_SECRET in Vercel.';
+    return 'The Python worker is not deployed for this site yet. Deploy render.yaml on Render, then set WORKER_BASE_URL and WORKER_SHARED_SECRET in Vercel.';
   }
   return `Cannot reach the worker at ${BASE}. Start it with pnpm dev, or set WORKER_BASE_URL.`;
 }
