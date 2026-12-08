@@ -1,0 +1,15 @@
+node_modules
+.pnpm-store
+.next
+.turbo
+dist
+out
+coverage
+htmlcov
+pnpm-lock.yaml
+worker/.venv
+**/__pycache__
+app/public/generated
+docs/screenshots
+*.min.js
+*.min.css

@@ -5,19 +5,19 @@ before relying on them.
 
 ## The bill
 
-| Provider | Free tier used | Ours | Cost |
-| --- | --- | --- | --- |
-| Supabase | 500 MB DB, 1 GB storage, 50k MAU, 2 GB egress | ~50–150 MB DB, <100 MB files | **$0** |
-| Vercel Hobby | 100 GB bandwidth, 100 GB-h functions, 60 s max duration | <1 GB/month | **$0** |
-| Render free web service | 750 h/month, sleeps after 15 min | 1 service, mostly asleep | **$0** |
-| GitHub Actions | 2,000 min/month private; unlimited public | ~360 min/month | **$0** |
-| Google AI Studio | Gemini 2.0 Flash free tier, ~15 RPM, 1M tokens/day | ~200 scoring calls/day max | **$0** |
-| Groq | Free, rate-limited | fallback only | **$0** |
-| Ollama | local | optional last resort | **$0** |
-| Resend | 100 emails/day, 3,000/month | ≤30 applies + 1 digest/day | **$0** |
-| Gmail SMTP/IMAP | personal account | reply sync | **$0** |
-| Job board APIs | public | 4 scrapes/day × 6 sources | **$0** |
-| **Total** | | | **$0 / month** |
+| Provider                | Free tier used                                          | Ours                         | Cost           |
+| ----------------------- | ------------------------------------------------------- | ---------------------------- | -------------- |
+| Supabase                | 500 MB DB, 1 GB storage, 50k MAU, 2 GB egress           | ~50–150 MB DB, <100 MB files | **$0**         |
+| Vercel Hobby            | 100 GB bandwidth, 100 GB-h functions, 60 s max duration | <1 GB/month                  | **$0**         |
+| Render free web service | 750 h/month, sleeps after 15 min                        | 1 service, mostly asleep     | **$0**         |
+| GitHub Actions          | 2,000 min/month private; unlimited public               | ~360 min/month               | **$0**         |
+| Google AI Studio        | Gemini 2.0 Flash free tier, ~15 RPM, 1M tokens/day      | ~200 scoring calls/day max   | **$0**         |
+| Groq                    | Free, rate-limited                                      | fallback only                | **$0**         |
+| Ollama                  | local                                                   | optional last resort         | **$0**         |
+| Resend                  | 100 emails/day, 3,000/month                             | ≤30 applies + 1 digest/day   | **$0**         |
+| Gmail SMTP/IMAP         | personal account                                        | reply sync                   | **$0**         |
+| Job board APIs          | public                                                  | 4 scrapes/day × 6 sources    | **$0**         |
+| **Total**               |                                                         |                              | **$0 / month** |
 
 ## Sizing math
 
@@ -72,13 +72,13 @@ optional.
 
 ## What actually costs money
 
-| Item | Cost | Required? |
-| --- | --- | --- |
-| Domain registration | ~$10–15/year | No, `*.vercel.app` is fine |
-| Render Starter (no sleep) | $7/month | No |
-| Vercel Pro (commercial use) | $20/month | Only if you commercialise it; Hobby is for personal projects |
-| Extra Supabase storage | $0.021/GB | No, with pruning |
-| Resend Pro | $20/month for 50k emails | No, at 1–30 emails/day |
+| Item                        | Cost                     | Required?                                                    |
+| --------------------------- | ------------------------ | ------------------------------------------------------------ |
+| Domain registration         | ~$10–15/year             | No, `*.vercel.app` is fine                                   |
+| Render Starter (no sleep)   | $7/month                 | No                                                           |
+| Vercel Pro (commercial use) | $20/month                | Only if you commercialise it; Hobby is for personal projects |
+| Extra Supabase storage      | $0.021/GB                | No, with pruning                                             |
+| Resend Pro                  | $20/month for 50k emails | No, at 1–30 emails/day                                       |
 
 ## Free-tier terms to know
 

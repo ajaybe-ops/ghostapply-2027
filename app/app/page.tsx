@@ -114,20 +114,33 @@ export default function LandingPage() {
               <Ghost className="h-4 w-4" />
             </span>
             <span className="text-[15px] font-semibold tracking-tight">
-              GhostApply<span className="ml-1 font-mono text-[11px] font-normal text-muted-foreground">2027</span>
+              GhostApply
+              <span className="ml-1 font-mono text-[11px] font-normal text-muted-foreground">
+                2027
+              </span>
             </span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-[13px] text-muted-foreground md:flex">
-            <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
-            <a href="#features" className="transition-colors hover:text-foreground">Features</a>
-            <a href="#cost" className="transition-colors hover:text-foreground">The $0 stack</a>
-            <a href="#safety" className="transition-colors hover:text-foreground">Safety</a>
+            <a href="#how" className="transition-colors hover:text-foreground">
+              How it works
+            </a>
+            <a href="#features" className="transition-colors hover:text-foreground">
+              Features
+            </a>
+            <a href="#cost" className="transition-colors hover:text-foreground">
+              The $0 stack
+            </a>
+            <a href="#safety" className="transition-colors hover:text-foreground">
+              Safety
+            </a>
           </nav>
 
           <div className="flex items-center gap-1.5">
             <Link href="/login">
-              <Button variant="ghost" size="sm">Sign in</Button>
+              <Button variant="ghost" size="sm">
+                Sign in
+              </Button>
             </Link>
             <Link href="/signup">
               <Button variant="accent" size="sm" className="gap-1.5">
@@ -143,8 +156,14 @@ export default function LandingPage() {
         {/* Hero                                                           */}
         {/* -------------------------------------------------------------- */}
         <section className="relative">
-          <div className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60" aria-hidden />
-          <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[820px] -translate-x-1/2 glow-lime" aria-hidden />
+          <div
+            className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[820px] -translate-x-1/2 glow-lime"
+            aria-hidden
+          />
 
           <div className="container relative grid gap-16 pb-16 pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12 lg:pb-24 lg:pt-24">
             <div>
@@ -222,7 +241,9 @@ export default function LandingPage() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                     queue · 09:41
                   </span>
-                  <Badge tone="success" dot>live</Badge>
+                  <Badge tone="success" dot>
+                    live
+                  </Badge>
                 </div>
 
                 <div className="flex items-baseline justify-between px-5 pb-1 pt-5">
@@ -233,15 +254,25 @@ export default function LandingPage() {
                 <ul className="divide-y divide-border/60 px-2 pb-2">
                   {[
                     { title: 'Senior Python Engineer', company: 'Acme', score: 94, mode: 'ATS' },
-                    { title: 'Backend Engineer, Platform', company: 'Northwind', score: 87, mode: 'Email' },
+                    {
+                      title: 'Backend Engineer, Platform',
+                      company: 'Northwind',
+                      score: 87,
+                      mode: 'Email',
+                    },
                     { title: 'AI Engineer (Remote)', company: 'Globex', score: 79, mode: 'Review' },
                   ].map((job, index) => (
-                    <li key={job.title} className="group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted/60">
+                    <li
+                      key={job.title}
+                      className="group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted/60"
+                    >
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border/70 bg-background font-mono text-[10px] text-muted-foreground">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-medium leading-tight">{job.title}</p>
+                        <p className="truncate text-[13px] font-medium leading-tight">
+                          {job.title}
+                        </p>
                         <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
                           {job.company} · Remote · {job.mode}
                         </p>
@@ -323,13 +354,20 @@ export default function LandingPage() {
 
           <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/80 md:grid-cols-3">
             {STEPS.map((step) => (
-              <li key={step.n} className="group relative bg-background p-7 transition-colors hover:bg-card lg:p-8">
+              <li
+                key={step.n}
+                className="group relative bg-background p-7 transition-colors hover:bg-card lg:p-8"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground">{step.n}</span>
+                  <span className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground">
+                    {step.n}
+                  </span>
                   <CircleDot className="h-4 w-4 text-border transition-colors group-hover:text-accent-strong" />
                 </div>
                 <h3 className="mt-10 font-display text-2xl tracking-tight">{step.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">{step.body}</p>
+                <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
                 <p className="mt-6 border-t border-border/70 pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
                   {step.note}
                 </p>
@@ -368,7 +406,9 @@ export default function LandingPage() {
                     <feature.icon className="h-4 w-4" />
                   </span>
                   <h3 className="mt-5 text-[15px] font-semibold tracking-tight">{feature.title}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{feature.body}</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                    {feature.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -384,7 +424,9 @@ export default function LandingPage() {
               <p className="eyebrow">The $0 stack</p>
               <h2 className="mt-3 text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-5xl">
                 Free isn&apos;t a trial.
-                <span className="block italic text-muted-foreground">It&apos;s the architecture.</span>
+                <span className="block italic text-muted-foreground">
+                  It&apos;s the architecture.
+                </span>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
                 Each provider was chosen for a permanent free tier, not a 14-day countdown. When an
@@ -410,19 +452,31 @@ export default function LandingPage() {
               </div>
               <ul className="divide-y divide-border/60">
                 {COSTS.map(([name, role, limit]) => (
-                  <li key={name} className="grid grid-cols-[1.2fr_1fr_auto] items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/40 sm:px-6">
+                  <li
+                    key={name}
+                    className="grid grid-cols-[1.2fr_1fr_auto] items-center gap-4 px-5 py-4 transition-colors hover:bg-muted/40 sm:px-6"
+                  >
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-medium">{name}</p>
                       <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{role}</p>
                     </div>
-                    <p className="hidden truncate font-mono text-[11px] text-muted-foreground sm:block">{limit}</p>
-                    <span className="text-right font-mono text-[12px] tabular text-accent-strong">$0</span>
+                    <p className="hidden truncate font-mono text-[11px] text-muted-foreground sm:block">
+                      {limit}
+                    </p>
+                    <span className="text-right font-mono text-[12px] tabular text-accent-strong">
+                      $0
+                    </span>
                   </li>
                 ))}
               </ul>
               <div className="flex items-center justify-between gap-4 border-t border-border/70 bg-muted/30 px-5 py-3.5 sm:px-6">
-                <p className="text-[11px] text-muted-foreground">Bring your own keys. No card on file.</p>
-                <Link href="/signup" className="inline-flex items-center gap-1 text-[12px] font-medium hover:underline">
+                <p className="text-[11px] text-muted-foreground">
+                  Bring your own keys. No card on file.
+                </p>
+                <Link
+                  href="/signup"
+                  className="inline-flex items-center gap-1 text-[12px] font-medium hover:underline"
+                >
                   Start free <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -433,7 +487,10 @@ export default function LandingPage() {
         {/* -------------------------------------------------------------- */}
         {/* Safety                                                          */}
         {/* -------------------------------------------------------------- */}
-        <section id="safety" className="scroll-mt-20 border-y border-border/70 bg-primary text-primary-foreground">
+        <section
+          id="safety"
+          className="scroll-mt-20 border-y border-border/70 bg-primary text-primary-foreground"
+        >
           <div className="container grid gap-12 py-20 lg:grid-cols-[1fr_0.9fr] lg:py-24">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary-foreground/50">
@@ -460,7 +517,9 @@ export default function LandingPage() {
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
                     <Check className="h-3 w-3" />
                   </span>
-                  <span className="text-[13px] leading-relaxed text-primary-foreground/85">{item}</span>
+                  <span className="text-[13px] leading-relaxed text-primary-foreground/85">
+                    {item}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -487,7 +546,11 @@ export default function LandingPage() {
                   Get started free <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <a href="https://github.com/ajaybe-ops/ghostapply-2027" target="_blank" rel="noreferrer">
+              <a
+                href="https://github.com/ajaybe-ops/ghostapply-2027"
+                target="_blank"
+                rel="noreferrer"
+              >
                 <Button size="lg" variant="outline" className="gap-2">
                   View the source <ArrowUpRight className="h-4 w-4" />
                 </Button>
@@ -505,7 +568,9 @@ export default function LandingPage() {
             </span>
             <div>
               <p className="text-[13px] font-medium">GhostApply 2027</p>
-              <p className="text-[11px] text-muted-foreground">Self-hosted · open source · $0/month</p>
+              <p className="text-[11px] text-muted-foreground">
+                Self-hosted · open source · $0/month
+              </p>
             </div>
           </div>
           <p className="max-w-sm text-[11px] leading-relaxed text-muted-foreground sm:text-right">

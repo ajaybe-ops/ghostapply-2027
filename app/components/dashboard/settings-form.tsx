@@ -155,15 +155,27 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="full_name">Full name</Label>
-            <Input id="full_name" value={fullName} onChange={(event) => setFullName(event.target.value)} />
+            <Input
+              id="full_name"
+              value={fullName}
+              onChange={(event) => setFullName(event.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="headline">Headline</Label>
-            <Input id="headline" value={headline} onChange={(event) => setHeadline(event.target.value)} />
+            <Input
+              id="headline"
+              value={headline}
+              onChange={(event) => setHeadline(event.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="location">Location</Label>
-            <Input id="location" value={location} onChange={(event) => setLocation(event.target.value)} />
+            <Input
+              id="location"
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
@@ -185,11 +197,19 @@ export function SettingsForm({ profile }: { profile: Profile }) {
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="locations">Locations</Label>
-              <Input id="locations" value={locations} onChange={(event) => setLocations(event.target.value)} />
+              <Input
+                id="locations"
+                value={locations}
+                onChange={(event) => setLocations(event.target.value)}
+              />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="keywords">Keywords</Label>
-              <Input id="keywords" value={keywords} onChange={(event) => setKeywords(event.target.value)} />
+              <Input
+                id="keywords"
+                value={keywords}
+                onChange={(event) => setKeywords(event.target.value)}
+              />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="excluded">Excluded companies</Label>
@@ -221,7 +241,9 @@ export function SettingsForm({ profile }: { profile: Profile }) {
                 type="number"
                 min={0}
                 value={salary}
-                onChange={(event) => setSalary(event.target.value === '' ? '' : Number(event.target.value))}
+                onChange={(event) =>
+                  setSalary(event.target.value === '' ? '' : Number(event.target.value))
+                }
               />
             </div>
             <div className="space-y-1.5">
@@ -286,7 +308,11 @@ export function SettingsForm({ profile }: { profile: Profile }) {
             <UploadCloud className="h-4 w-4" /> Upload new resume
           </Button>
           <Button variant="secondary" onClick={sendDigest} disabled={digestBusy}>
-            {digestBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
+            {digestBusy ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Mail className="h-4 w-4" />
+            )}
             Email me a digest now
           </Button>
         </CardContent>
@@ -298,8 +324,8 @@ export function SettingsForm({ profile }: { profile: Profile }) {
             <ShieldAlert className="h-4 w-4" /> Danger zone
           </CardTitle>
           <CardDescription>
-            GDPR article 17: permanently delete your account, resume, applications, events and stored
-            files. This cannot be undone.
+            GDPR article 17: permanently delete your account, resume, applications, events and
+            stored files. This cannot be undone.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -314,7 +340,11 @@ export function SettingsForm({ profile }: { profile: Profile }) {
               />
             </div>
             <Button variant="destructive" onClick={deleteAccount} disabled={deleting}>
-              {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+              {deleting ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Trash2 className="h-4 w-4" />
+              )}
               Delete everything
             </Button>
           </div>
@@ -349,7 +379,9 @@ export function IntegrationsCard({
     <Card>
       <CardHeader>
         <CardTitle className="font-display text-xl font-normal">Integrations</CardTitle>
-        <CardDescription>Keys are read from the server environment, never the browser.</CardDescription>
+        <CardDescription>
+          Keys are read from the server environment, never the browser.
+        </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
         {rows.map((row) => (

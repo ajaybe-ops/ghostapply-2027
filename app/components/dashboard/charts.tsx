@@ -31,7 +31,12 @@ export function ActivityChart({ data }: { data: WeekPoint[] }) {
               <stop offset="95%" stopColor="#0d9488" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="2 6" stroke="currentColor" className="text-border" vertical={false} />
+          <CartesianGrid
+            strokeDasharray="2 6"
+            stroke="currentColor"
+            className="text-border"
+            vertical={false}
+          />
           <XAxis
             dataKey="week"
             tickLine={false}

@@ -5,7 +5,7 @@ name: Keep alive
 # keeps both awake without burning Actions minutes.
 on:
   schedule:
-    - cron: "17 4 */3 * *"
+    - cron: '17 4 */3 * *'
   workflow_dispatch:
 
 jobs:

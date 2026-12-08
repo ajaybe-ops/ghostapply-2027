@@ -129,7 +129,10 @@ export function ApplicationsBoard({ initial }: { initial: Application[] }) {
                 const score = scoreOf(application);
                 const job = application.job;
                 return (
-                  <Card key={application.id} className="shadow-soft transition-shadow hover:shadow-lift">
+                  <Card
+                    key={application.id}
+                    className="shadow-soft transition-shadow hover:shadow-lift"
+                  >
                     <CardContent className="space-y-2.5 p-3.5">
                       <div>
                         <p className="line-clamp-2 text-[12.5px] font-medium leading-snug">

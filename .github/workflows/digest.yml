@@ -3,7 +3,7 @@ name: Daily digest
 # 08:00 UTC. Syncs replies, learns from outcomes, then emails the digest.
 on:
   schedule:
-    - cron: "0 8 * * *"
+    - cron: '0 8 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
       # Until the repo secrets are set, skip instead of failing the schedule.
       - name: Check configuration

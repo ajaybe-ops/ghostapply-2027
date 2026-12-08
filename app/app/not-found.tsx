@@ -5,7 +5,10 @@ import { Button } from '@/components/ui';
 export default function NotFound() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60"
+        aria-hidden
+      />
       <div className="relative flex flex-col items-center">
         <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-primary-foreground">
           <Ghost className="h-5 w-5" />

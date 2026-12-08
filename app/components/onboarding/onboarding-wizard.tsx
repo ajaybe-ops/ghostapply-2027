@@ -2,14 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  CheckCircle2,
-  FileText,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-  UploadCloud,
-} from 'lucide-react';
+import { CheckCircle2, FileText, Loader2, ShieldCheck, Sparkles, UploadCloud } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   DEFAULT_PREFERENCES,
@@ -39,6 +32,7 @@ interface ResumeState {
   id: string;
   filename: string;
   parsed: ParsedResume;
+  parser: 'worker' | 'local';
 }
 
 const STEPS = ['Resume', 'Preferences', 'Ready'] as const;
@@ -82,42 +76,51 @@ export function OnboardingWizard({
     };
   }, []);
 
-  const upload = useCallback(async (file: File) => {
-    if (!/\.(pdf|docx)$/i.test(file.name)) {
-      toast.error('Upload a PDF or DOCX resume');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Resume must be smaller than 5 MB');
-      return;
-    }
-    setBusy(true);
-    try {
-      const form = new FormData();
-      form.append('file', file);
-      const response = await fetch('/api/resume/parse', { method: 'POST', body: form });
-      const payload = (await response.json()) as {
-        ok: boolean;
-        data?: { resume_id: string; parsed: ParsedResume };
-        error?: string;
-      };
-      if (!response.ok || !payload.ok || !payload.data) {
-        throw new Error(payload.error ?? 'Upload failed');
+  const upload = useCallback(
+    async (file: File) => {
+      if (!/\.(pdf|docx)$/i.test(file.name)) {
+        toast.error('Upload a PDF or DOCX resume');
+        return;
       }
-      setResume({
-        id: payload.data.resume_id,
-        filename: file.name,
-        parsed: payload.data.parsed,
-      });
-      if (!fullName && payload.data.parsed.name) setFullName(payload.data.parsed.name);
-      toast.success('Resume parsed');
-      setStep(2);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Upload failed');
-    } finally {
-      setBusy(false);
-    }
-  }, [fullName]);
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Resume must be smaller than 5 MB');
+        return;
+      }
+      setBusy(true);
+      try {
+        const form = new FormData();
+        form.append('file', file);
+        const response = await fetch('/api/resume/parse', { method: 'POST', body: form });
+        const payload = (await response.json()) as {
+          ok: boolean;
+          data?: {
+            resume_id: string;
+            parsed: ParsedResume;
+            parser?: 'worker' | 'local';
+          };
+          error?: string;
+        };
+        if (!response.ok || !payload.ok || !payload.data) {
+          throw new Error(payload.error ?? 'Upload failed');
+        }
+        const parser = payload.data.parser ?? 'worker';
+        setResume({
+          id: payload.data.resume_id,
+          filename: file.name,
+          parsed: payload.data.parsed,
+          parser,
+        });
+        if (!fullName && payload.data.parsed.name) setFullName(payload.data.parsed.name);
+        toast.success(parser === 'local' ? 'Resume read with basic extraction' : 'Resume parsed');
+        setStep(2);
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : 'Upload failed');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [fullName],
+  );
 
   async function finish() {
     setBusy(true);
@@ -185,8 +188,8 @@ export function OnboardingWizard({
           <CardHeader>
             <CardTitle>Upload your resume</CardTitle>
             <CardDescription>
-              PDF or DOCX, up to 5 MB. We extract text locally in the app, then the worker parses it
-              into structured facts.
+              PDF or DOCX, up to 5 MB. Text is extracted in the app, then parsed into structured
+              facts — with a conservative local fallback if the full parser is offline.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -223,7 +226,9 @@ export function OnboardingWizard({
                 <p className="font-medium">
                   {busy ? 'Parsing your resume…' : 'Drop your resume here, or click to browse'}
                 </p>
-                <p className="text-xs text-muted-foreground">Scanned image-only PDFs cannot be read.</p>
+                <p className="text-xs text-muted-foreground">
+                  Scanned image-only PDFs cannot be read.
+                </p>
               </div>
               <input
                 ref={inputRef}
@@ -275,6 +280,14 @@ export function OnboardingWizard({
             </Card>
           ) : null}
 
+          {resume?.parser === 'local' ? (
+            <Alert title="Basic extraction" tone="warning">
+              The full parser is offline, so only contact details and skills written on your resume
+              were lifted. No roles, employers or dates were invented — add target roles below so
+              matching still has useful signal.
+            </Alert>
+          ) : null}
+
           <Card>
             <CardHeader>
               <CardTitle>What should we look for?</CardTitle>
@@ -286,7 +299,11 @@ export function OnboardingWizard({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="name">Your name</Label>
-                  <Input id="name" value={fullName} onChange={(event) => setFullName(event.target.value)} />
+                  <Input
+                    id="name"
+                    value={fullName}
+                    onChange={(event) => setFullName(event.target.value)}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="seniority">Seniority</Label>
@@ -367,7 +384,9 @@ export function OnboardingWizard({
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-medium">Remote only</p>
-                    <p className="text-xs text-muted-foreground">Hide on-site roles from matches.</p>
+                    <p className="text-xs text-muted-foreground">
+                      Hide on-site roles from matches.
+                    </p>
                   </div>
                   <Switch
                     checked={prefs.remote_only}
@@ -394,7 +413,9 @@ export function OnboardingWizard({
                 <Button variant="ghost" onClick={() => setStep(1)}>
                   Back
                 </Button>
-                <Button variant="accent" onClick={() => setStep(3)}>Continue</Button>
+                <Button variant="accent" onClick={() => setStep(3)}>
+                  Continue
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -408,7 +429,8 @@ export function OnboardingWizard({
               <Sparkles className="h-4 w-4 text-primary" /> Ready to run
             </CardTitle>
             <CardDescription>
-              The GitHub Actions cron scrapes every six hours, scores new roles, and emails a digest.
+              The GitHub Actions cron scrapes every six hours, scores new roles, and emails a
+              digest.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -417,7 +439,9 @@ export function OnboardingWizard({
                 'Resume uploaded and parsed',
                 `${splitList(roles).length || 'No'} target role(s), ${splitList(keywords).length} keyword(s)`,
                 `Daily cap: ${prefs.daily_limit} application(s)`,
-                prefs.human_approval ? 'Human approval required before submitting' : 'Auto-submit enabled',
+                prefs.human_approval
+                  ? 'Human approval required before submitting'
+                  : 'Auto-submit enabled',
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" /> {item}

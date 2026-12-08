@@ -24,9 +24,7 @@ export function StatCard({
           </span>
         </div>
         <p className="mt-6 font-display text-[2.4rem] leading-none tracking-tight">{value}</p>
-        {hint ? (
-          <p className="mt-2 truncate text-[11px] text-muted-foreground">{hint}</p>
-        ) : null}
+        {hint ? <p className="mt-2 truncate text-[11px] text-muted-foreground">{hint}</p> : null}
       </CardContent>
     </Card>
   );

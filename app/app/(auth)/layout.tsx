@@ -6,8 +6,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Editorial panel — hidden on small screens so the form owns the viewport. */}
       <aside className="relative hidden overflow-hidden border-r border-border/70 bg-primary text-primary-foreground lg:flex lg:flex-col">
-        <div className="pointer-events-none absolute inset-0 grid-lines-dark opacity-70" aria-hidden />
-        <div className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-strong/20 blur-3xl" aria-hidden />
+        <div
+          className="pointer-events-none absolute inset-0 grid-lines-dark opacity-70"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-accent-strong/20 blur-3xl"
+          aria-hidden
+        />
 
         <div className="relative flex flex-1 flex-col p-10 xl:p-12">
           <Link href="/" className="inline-flex w-fit items-center gap-2.5">
@@ -15,7 +21,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               <Ghost className="h-4 w-4" />
             </span>
             <span className="text-[13px] font-medium tracking-tight">
-              GhostApply<span className="ml-1 font-mono text-[10px] text-primary-foreground/50">2027</span>
+              GhostApply
+              <span className="ml-1 font-mono text-[10px] text-primary-foreground/50">2027</span>
             </span>
           </Link>
 
@@ -38,7 +45,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
                 'Match scores with reasons attached',
                 'Human approval before anything sends',
               ].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-[13px] text-primary-foreground/75">
+                <li
+                  key={item}
+                  className="flex items-center gap-3 text-[13px] text-primary-foreground/75"
+                >
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5">
                     <Check className="h-3 w-3 text-accent" />
                   </span>

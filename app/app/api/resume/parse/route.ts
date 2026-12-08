@@ -102,7 +102,14 @@ export async function POST(request: NextRequest) {
     .select('id')
     .single();
 
-  if (error || !data) return fail(`Could not save resume: ${error?.message ?? 'unknown'}`, 500);
+  if (error || !data) {
+    // Do not leave an orphaned object behind when the row cannot be written.
+    await supabase.storage
+      .from(bucket)
+      .remove([path])
+      .catch(() => undefined);
+    return fail(`Could not save resume: ${error?.message ?? 'unknown'}`, 500);
+  }
 
   const { data: profile } = await supabase
     .from('profiles')

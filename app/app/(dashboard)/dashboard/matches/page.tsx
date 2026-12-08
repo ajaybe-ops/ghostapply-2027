@@ -43,8 +43,8 @@ export default async function MatchesPage() {
             Worth your time.
           </h1>
           <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted-foreground">
-            Only roles above the 70% threshold appear here. Each score combines embedding
-            similarity with a strict LLM second pass.
+            Only roles above the 70% threshold appear here. Each score combines embedding similarity
+            with a strict LLM second pass.
           </p>
         </div>
         <ScoreButton label="Re-run scorer" />
@@ -58,8 +58,8 @@ export default async function MatchesPage() {
             </span>
             <p className="mt-2 font-display text-2xl tracking-tight">Nothing scored yet</p>
             <p className="max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              Run the scorer after the next scrape. The worker embeds your resume and each job,
-              then asks the LLM to review the strongest candidates.
+              Run the scorer after the next scrape. The worker embeds your resume and each job, then
+              asks the LLM to review the strongest candidates.
             </p>
             <Link href="/dashboard/jobs" className="mt-1">
               <Button variant="outline">Browse the job board</Button>

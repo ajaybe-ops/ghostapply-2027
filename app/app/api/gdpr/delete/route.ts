@@ -4,18 +4,24 @@ import { fail, getSessionUser, ok } from '@/lib/api';
 export const runtime = 'nodejs';
 export const maxDuration = 120;
 
-async function collectPaths(prefix: string, out: string[]): Promise<void> {
+async function collectPaths(prefix: string, out: string[], depth = 0): Promise<void> {
+  if (depth > 8) return;
   const admin = createAdminClient();
   const bucket = process.env.SUPABASE_STORAGE_BUCKET ?? 'resumes';
-  const { data } = await admin.storage.from(bucket).list(prefix, { limit: 100 });
-  for (const item of data ?? []) {
-    const path = `${prefix}/${item.name}`;
-    // Folders have a null id in the Storage API.
-    if (item.id === null) {
-      await collectPaths(path, out);
-    } else {
-      out.push(path);
+
+  for (let offset = 0; ; offset += 100) {
+    const { data } = await admin.storage.from(bucket).list(prefix, { limit: 100, offset });
+    const items = data ?? [];
+    for (const item of items) {
+      const path = `${prefix}/${item.name}`;
+      // Folders have a null id in the Storage API.
+      if (item.id === null) {
+        await collectPaths(path, out, depth + 1);
+      } else {
+        out.push(path);
+      }
     }
+    if (items.length < 100) break;
   }
 }
 

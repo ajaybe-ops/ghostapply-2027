@@ -4,14 +4,7 @@ import { ExternalLink, MapPin, Search, Sparkles } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { formatSalary, relativeTime, truncate } from '@/lib/utils';
 import { JOB_SOURCES, type Job, type Match } from '@ghostapply/shared';
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  Input,
-  Select,
-} from '@/components/ui';
+import { Badge, Button, Card, CardContent, Input, Select } from '@/components/ui';
 import { GenerateButton, ScoreButton } from '@/components/dashboard/actions';
 
 export const dynamic = 'force-dynamic';
@@ -53,7 +46,9 @@ export default async function JobsPage({
       const { matches: _ignored, ...rest } = job;
       return { ...rest, match: own } as Job;
     })
-    .filter((job) => (Number.isFinite(minScore) && minScore > 0 ? (job.match?.score ?? -1) >= minScore : true));
+    .filter((job) =>
+      Number.isFinite(minScore) && minScore > 0 ? (job.match?.score ?? -1) >= minScore : true,
+    );
 
   const totalPages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE));
   const filtered = Boolean(q || source || remote || minScore);
@@ -167,7 +162,10 @@ export default async function JobsPage({
                           {job.title}
                         </h2>
                         {job.match ? (
-                          <Badge tone={job.match.score >= 85 ? 'success' : 'info'} className="tabular">
+                          <Badge
+                            tone={job.match.score >= 85 ? 'success' : 'info'}
+                            className="tabular"
+                          >
                             {Math.round(job.match.score)}%
                           </Badge>
                         ) : (

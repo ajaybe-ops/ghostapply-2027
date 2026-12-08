@@ -13,7 +13,9 @@ services:
     name: ghostapply-worker
     runtime: docker
     plan: free
-    region: frankfurt
+    # Match the Supabase project's region (iad1) to avoid a cross-Atlantic
+    # round trip on every query.
+    region: virginia
     rootDir: worker
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
@@ -48,7 +50,7 @@ services:
       - key: EMBEDDING_PROVIDER
         value: gemini
       - key: EMBEDDING_DIMENSIONS
-        value: "768"
+        value: '768'
       - key: RESEND_API_KEY
         sync: false
       - key: EMAIL_FROM
@@ -56,9 +58,9 @@ services:
       - key: SMTP_HOST
         value: smtp.gmail.com
       - key: SMTP_PORT
-        value: "465"
+        value: '465'
       - key: SMTP_SECURE
-        value: "true"
+        value: 'true'
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
@@ -66,23 +68,23 @@ services:
       - key: IMAP_HOST
         value: imap.gmail.com
       - key: IMAP_PORT
-        value: "993"
+        value: '993'
       - key: IMAP_USER
         sync: false
       - key: IMAP_PASS
         sync: false
       # Fail-safe defaults: never auto-submit on a fresh deployment.
       - key: HUMAN_APPROVAL_MODE
-        value: "true"
+        value: 'true'
       - key: APPLY_DRY_RUN
-        value: "true"
+        value: 'true'
       - key: TIER_C_ENABLED
-        value: "false"
+        value: 'false'
       - key: MAX_APPLICATIONS_PER_DAY
-        value: "30"
+        value: '30'
       - key: DAILY_EMAIL_CAP
-        value: "90"
+        value: '90'
       - key: LOG_LEVEL
         value: info
       - key: PLAYWRIGHT_HEADLESS
-        value: "true"
+        value: 'true'

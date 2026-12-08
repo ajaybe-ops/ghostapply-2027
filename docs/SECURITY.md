@@ -5,15 +5,15 @@ as production, even if it is a personal tool.
 
 ## Threat model
 
-| Asset | Threat | Mitigation |
-| --- | --- | --- |
-| Resume + personal data | Leaked database | RLS on every table; service role only on the server; private storage bucket |
-| Worker API | Anyone on the internet calling `/v1/apply` | HMAC over the raw body, ±300 s skew, constant-time compare |
-| Cron routes | Forged scrape/digest calls | `Authorization: Bearer $CRON_SECRET` |
-| Portal passwords | DB dump reveals them | AES-256-GCM with a key that lives only in the worker env |
-| Session cookies | XSS / CSRF | Supabase SSR cookies (`httpOnly`, `sameSite=lax`), no tokens in `localStorage` |
-| Application content | Invented experience | Prompt constraints + `is_safe()` + deterministic fallback |
-| User deletion | Leftover files | GDPR route removes storage objects, then deletes the auth user (cascade) |
+| Asset                  | Threat                                     | Mitigation                                                                     |
+| ---------------------- | ------------------------------------------ | ------------------------------------------------------------------------------ |
+| Resume + personal data | Leaked database                            | RLS on every table; service role only on the server; private storage bucket    |
+| Worker API             | Anyone on the internet calling `/v1/apply` | HMAC over the raw body, ±300 s skew, constant-time compare                     |
+| Cron routes            | Forged scrape/digest calls                 | `Authorization: Bearer $CRON_SECRET`                                           |
+| Portal passwords       | DB dump reveals them                       | AES-256-GCM with a key that lives only in the worker env                       |
+| Session cookies        | XSS / CSRF                                 | Supabase SSR cookies (`httpOnly`, `sameSite=lax`), no tokens in `localStorage` |
+| Application content    | Invented experience                        | Prompt constraints + `is_safe()` + deterministic fallback                      |
+| User deletion          | Leftover files                             | GDPR route removes storage objects, then deletes the auth user (cascade)       |
 
 ## What is encrypted, and what is not
 
@@ -67,14 +67,14 @@ as user A and trying to select user B's resumes — you should get zero rows.
 
 ## Third-party data flows
 
-| Destination | Data | Notes |
-| --- | --- | --- |
-| Supabase | Everything | Your project, your region |
-| Gemini / Groq | Resume text, job descriptions, prompts | Free tiers may retain data for product improvement; check current terms |
-| Ollama | Nothing leaves the machine | Set `AI_PROVIDER_ORDER=ollama` to stay local |
-| Resend / Gmail | Cover letter, attachments, recipient | Only when you approve or when a digest is sent |
-| Greenhouse / Lever / Workable | Application fields, resume PDF | Equivalent to applying yourself |
-| Job boards | Standard HTTP GET with your configured user agent | No credentials sent |
+| Destination                   | Data                                              | Notes                                                                   |
+| ----------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------- |
+| Supabase                      | Everything                                        | Your project, your region                                               |
+| Gemini / Groq                 | Resume text, job descriptions, prompts            | Free tiers may retain data for product improvement; check current terms |
+| Ollama                        | Nothing leaves the machine                        | Set `AI_PROVIDER_ORDER=ollama` to stay local                            |
+| Resend / Gmail                | Cover letter, attachments, recipient              | Only when you approve or when a digest is sent                          |
+| Greenhouse / Lever / Workable | Application fields, resume PDF                    | Equivalent to applying yourself                                         |
+| Job boards                    | Standard HTTP GET with your configured user agent | No credentials sent                                                     |
 
 If you want zero third-party AI exposure: run Ollama, set `AI_PROVIDER_ORDER=ollama`, and set
 `EMBEDDING_PROVIDER=local` with the 384-dimension migration described in `.env.example`.

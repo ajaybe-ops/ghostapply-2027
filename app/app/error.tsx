@@ -18,7 +18,10 @@ export default function GlobalError({
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 grid-lines mask-fade-b opacity-60"
+        aria-hidden
+      />
       <div className="relative">
         <p className="eyebrow">Error · something broke</p>
         <h1 className="mt-3 font-display text-4xl leading-none tracking-tight sm:text-5xl">

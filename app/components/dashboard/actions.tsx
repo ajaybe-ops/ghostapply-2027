@@ -51,9 +51,7 @@ export function ScoreButton({ label = 'Score new jobs' }: { label?: string }) {
     setBusy(true);
     try {
       const result = await postJson<{ scored: number; above_threshold: number }>('/api/match', {});
-      toast.success(
-        `Scored ${result.scored} jobs · ${result.above_threshold} above threshold`,
-      );
+      toast.success(`Scored ${result.scored} jobs · ${result.above_threshold} above threshold`);
       startTransition(() => router.refresh());
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Scoring failed');

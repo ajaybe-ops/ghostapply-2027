@@ -13,8 +13,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-soft hover:opacity-90 dark:shadow-none',
+        default: 'bg-primary text-primary-foreground shadow-soft hover:opacity-90 dark:shadow-none',
         accent:
           'bg-accent-strong text-[#0c1206] shadow-soft hover:brightness-105 dark:text-[#0c1206]',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
@@ -36,8 +35,7 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {}
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
 
 export function Button({ className, variant, size, type = 'button', ...props }: ButtonProps) {
   return (
@@ -67,8 +65,13 @@ export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDiv
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return <h3 className={cn('text-[15px] font-semibold tracking-tight', className)} {...props} />;
 }
-export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm leading-relaxed text-muted-foreground', className)} {...props} />;
+export function CardDescription({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLParagraphElement>) {
+  return (
+    <p className={cn('text-sm leading-relaxed text-muted-foreground', className)} {...props} />
+  );
 }
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('p-6 pt-0', className)} {...props} />;
@@ -86,8 +89,7 @@ const badgeVariants = cva(
     variants: {
       tone: {
         default: 'border-transparent bg-secondary text-secondary-foreground',
-        success:
-          'border-emerald-500/15 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+        success: 'border-emerald-500/15 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
         info: 'border-sky-500/15 bg-sky-500/10 text-sky-700 dark:text-sky-300',
         warning: 'border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300',
         danger: 'border-rose-500/15 bg-rose-500/10 text-rose-700 dark:text-rose-300',
@@ -100,8 +102,7 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {
+  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {
   dot?: boolean;
 }
 
@@ -120,11 +121,12 @@ export function Badge({ className, tone, dot, children, ...props }: BadgeProps) 
 const field =
   'w-full rounded-xl border border-input bg-card text-sm shadow-soft transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-60';
 
-export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, ...props }, ref) => (
-    <input ref={ref} className={cn('h-10 px-3.5 py-1', field, className)} {...props} />
-  ),
-);
+export const Input = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement>
+>(({ className, ...props }, ref) => (
+  <input ref={ref} className={cn('h-10 px-3.5 py-1', field, className)} {...props} />
+));
 Input.displayName = 'Input';
 
 export const Textarea = React.forwardRef<
@@ -212,7 +214,10 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     </div>
   );
 }
-export function TableHeader({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
+export function TableHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLTableSectionElement>) {
   return <thead className={cn('[&_tr]:border-b [&_tr]:border-border/70', className)} {...props} />;
 }
 export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
@@ -279,7 +284,9 @@ export function Alert({
       <Icon className="mt-0.5 h-4 w-4 shrink-0 opacity-80" />
       <div>
         <p className="font-medium">{title}</p>
-        {children ? <div className="mt-0.5 text-[13px] leading-relaxed opacity-80">{children}</div> : null}
+        {children ? (
+          <div className="mt-0.5 text-[13px] leading-relaxed opacity-80">{children}</div>
+        ) : null}
       </div>
     </div>
   );

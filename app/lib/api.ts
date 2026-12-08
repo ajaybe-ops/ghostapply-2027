@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 
@@ -25,9 +26,17 @@ export function errorMessage(error: unknown, fallback = 'Unexpected error'): str
   return fallback;
 }
 
-/** Constant-time-ish bearer check for cron endpoints. */
+/** Constant-time bearer check for cron endpoints. */
 export function isCronAuthorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
+  if (!secret) return false;
+
   const header = request.headers.get('authorization') ?? '';
-  return Boolean(secret && header === `Bearer ${secret}`);
+  const expected = `Bearer ${secret}`;
+  const actual = Buffer.from(header);
+  const wanted = Buffer.from(expected);
+
+  // timingSafeEqual throws on different lengths, so compare length first. The
+  // length itself is not secret (it only reveals the bearer prefix).
+  return actual.length === wanted.length && crypto.timingSafeEqual(actual, wanted);
 }

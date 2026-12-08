@@ -15,10 +15,7 @@ export default async function OnboardingPage() {
 
   const [{ data: profile }, { count: resumeCount }] = await Promise.all([
     supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
-    supabase
-      .from('resumes')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', user.id),
+    supabase.from('resumes').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
   ]);
 
   const preferences = {

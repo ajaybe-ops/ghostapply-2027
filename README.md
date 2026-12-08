@@ -395,7 +395,7 @@ ghostapply-2027/
 │  ├─ app/ai/               provider router, scoring, parser, generator
 │  ├─ app/apply/            Tier A/B/C + approval dispatcher
 │  ├─ app/services/         ingest, matching, generation, digest, IMAP, learning
-│  └─ tests/                43+ pytest unit tests
+│  └─ tests/                pytest unit suite
 ├─ packages/shared/         Types, Zod schemas, constants, FNV hash shared by both runtimes
 ├─ supabase/                Migration (tables, RLS, pgvector, storage), seed, config
 ├─ .github/workflows/       ci, scrape, digest, keep-alive

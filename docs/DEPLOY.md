@@ -2,13 +2,13 @@
 
 Target topology:
 
-| Piece | Host | Plan |
-| --- | --- | --- |
-| Dashboard + API routes | Vercel | Hobby |
-| FastAPI worker | Render | Free web service |
-| Postgres / Auth / Storage | Supabase | Free |
-| Scheduling | GitHub Actions | Free minutes |
-| AI | Gemini → Groq → Ollama | Free tiers |
+| Piece                     | Host                   | Plan             |
+| ------------------------- | ---------------------- | ---------------- |
+| Dashboard + API routes    | Vercel                 | Hobby            |
+| FastAPI worker            | Render                 | Free web service |
+| Postgres / Auth / Storage | Supabase               | Free             |
+| Scheduling                | GitHub Actions         | Free minutes     |
+| AI                        | Gemini → Groq → Ollama | Free tiers       |
 
 ## 0. Prerequisites
 
@@ -95,6 +95,7 @@ Target topology:
    > A plain `pnpm install` inside `app/` fails with "Headless installation requires a
    > pnpm-lock.yaml file" because the lockfile is one level up. `-C ..` fixes it, and the
    > source-files setting makes Vercel upload that lockfile plus `packages/shared`.
+
 5. Environment variables (Production + Preview):
 
    ```
@@ -127,13 +128,13 @@ Vercel cannot find `pnpm-lock.yaml` or `packages/shared` and the install step fa
 
 The project for this repository already has:
 
-| Setting | Value |
-| --- | --- |
-| Root Directory | `app` |
-| Include files outside root | on |
-| Install Command | `pnpm -C .. install --frozen-lockfile` |
-| Build Command | `pnpm run build` |
-| Deployment Protection | off (public production URL) |
+| Setting                    | Value                                  |
+| -------------------------- | -------------------------------------- |
+| Root Directory             | `app`                                  |
+| Include files outside root | on                                     |
+| Install Command            | `pnpm -C .. install --frozen-lockfile` |
+| Build Command              | `pnpm run build`                       |
+| Deployment Protection      | off (public production URL)            |
 
 > Vercel Hobby allows 2 cron jobs, once per day. This project does **not** use Vercel Cron for
 > the scrape; GitHub Actions does it every 6 hours. `/api/cron/scrape` and `/api/cron/digest`
@@ -143,12 +144,12 @@ The project for this repository already has:
 
 Repository → **Settings → Secrets and variables → Actions**:
 
-| Secret | Used by | Value |
-| --- | --- | --- |
-| `WORKER_BASE_URL` | scrape, digest, keep-alive | Render URL |
-| `WORKER_SHARED_SECRET` | scrape, digest | same as Render |
-| `SUPABASE_URL` | keep-alive | project URL |
-| `SUPABASE_ANON_KEY` | keep-alive | anon key |
+| Secret                 | Used by                    | Value          |
+| ---------------------- | -------------------------- | -------------- |
+| `WORKER_BASE_URL`      | scrape, digest, keep-alive | Render URL     |
+| `WORKER_SHARED_SECRET` | scrape, digest             | same as Render |
+| `SUPABASE_URL`         | keep-alive                 | project URL    |
+| `SUPABASE_ANON_KEY`    | keep-alive                 | anon key       |
 
 `CRON_SECRET` is only needed if you switch the workflows to call the Vercel routes instead of
 the worker. Both patterns are supported.

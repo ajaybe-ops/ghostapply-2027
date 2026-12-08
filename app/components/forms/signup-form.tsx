@@ -56,10 +56,13 @@ export function SignupForm() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground">
           <MailCheck className="h-5 w-5" />
         </span>
-        <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight">Check your inbox.</h2>
+        <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight">
+          Check your inbox.
+        </h2>
         <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-          We sent a confirmation link to <strong className="font-medium text-foreground">{email}</strong>.
-          Open it, then sign in to start onboarding.
+          We sent a confirmation link to{' '}
+          <strong className="font-medium text-foreground">{email}</strong>. Open it, then sign in to
+          start onboarding.
         </p>
         <Link href="/login" className="mt-8 inline-block">
           <Button variant="accent" size="lg" className="gap-2">
@@ -156,7 +159,10 @@ export function SignupForm() {
 
       <p className="mt-5 text-center text-[13px] text-muted-foreground">
         Already registered?{' '}
-        <Link href="/login" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/login"
+          className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+        >
           Sign in
         </Link>
       </p>

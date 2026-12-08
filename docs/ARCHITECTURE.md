@@ -15,11 +15,11 @@ Next.js (Vercel) ──HMAC──► FastAPI (Render) ──► Gemini / Groq / 
 
 ## Responsibilities
 
-| Layer | Owns | Never does |
-| --- | --- | --- |
-| **Next.js** (`app/`) | UI, session cookies, file upload text extraction, interactive API routes, cron entrypoints | Store a service key in the browser, call the worker without HMAC |
-| **Worker** (`worker/`) | Scraping, embeddings, LLM calls, PDF rendering, ATS/email/browser submission, IMAP, learning | Trust an unsigned request, serve the browser directly |
-| **Supabase** | Source of truth, RLS, storage, auth | Business logic beyond `applications_today()` and triggers |
+| Layer                  | Owns                                                                                         | Never does                                                       |
+| ---------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Next.js** (`app/`)   | UI, session cookies, file upload text extraction, interactive API routes, cron entrypoints   | Store a service key in the browser, call the worker without HMAC |
+| **Worker** (`worker/`) | Scraping, embeddings, LLM calls, PDF rendering, ATS/email/browser submission, IMAP, learning | Trust an unsigned request, serve the browser directly            |
+| **Supabase**           | Source of truth, RLS, storage, auth                                                          | Business logic beyond `applications_today()` and triggers        |
 
 ## Data model
 
@@ -111,14 +111,14 @@ queued ──► draft ──► pending_approval ──► submitted ──► 
 
 ## Failure behaviour
 
-| Failure | Behaviour |
-| --- | --- |
-| Every AI provider rate-limited | Lexical/fallback scoring and deterministic cover letter |
-| Embedding provider down | Matching returns zero scored jobs and logs; scrape is unaffected |
-| ATS returns 403/CAPTCHA | Tier C if enabled, else `manual` |
-| Resend quota exhausted | `send_email` falls back to SMTP if configured, else returns false |
-| Render cold start | `/health` warm-up with retries; interactive calls surface a retryable error |
-| Screenshot upload fails | Application still proceeds; event notes no screenshot |
+| Failure                        | Behaviour                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| Every AI provider rate-limited | Lexical/fallback scoring and deterministic cover letter                     |
+| Embedding provider down        | Matching returns zero scored jobs and logs; scrape is unaffected            |
+| ATS returns 403/CAPTCHA        | Tier C if enabled, else `manual`                                            |
+| Resend quota exhausted         | `send_email` falls back to SMTP if configured, else returns false           |
+| Render cold start              | `/health` warm-up with retries; interactive calls surface a retryable error |
+| Screenshot upload fails        | Application still proceeds; event notes no screenshot                       |
 
 ## Why no queue/broker?
 

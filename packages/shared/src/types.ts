@@ -5,13 +5,7 @@
  */
 
 export type JobSource =
-  | 'remotive'
-  | 'remoteok'
-  | 'arbeitnow'
-  | 'himalayas'
-  | 'jobicy'
-  | 'weworkremotely_rss'
-  | 'manual';
+  'remotive' | 'remoteok' | 'arbeitnow' | 'himalayas' | 'jobicy' | 'weworkremotely_rss' | 'manual';
 
 export type AtsType = 'greenhouse' | 'lever' | 'workable' | 'email' | 'unknown';
 
@@ -205,9 +199,7 @@ export interface DigestStats {
 /* API envelopes                                                       */
 /* ------------------------------------------------------------------ */
 
-export type ApiResponse<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: string; code?: string };
+export type ApiResponse<T> = { ok: true; data: T } | { ok: false; error: string; code?: string };
 
 export interface MatchRunResult {
   scored: number;

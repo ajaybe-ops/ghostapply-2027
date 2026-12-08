@@ -51,7 +51,9 @@ export function Sidebar({ name, email }: { name: string | null; email: string })
             </span>
             <span className="text-[14px] font-semibold tracking-tight">
               GhostApply
-              <span className="ml-1.5 font-mono text-[10px] font-normal text-muted-foreground">2027</span>
+              <span className="ml-1.5 font-mono text-[10px] font-normal text-muted-foreground">
+                2027
+              </span>
             </span>
           </Link>
         </div>
@@ -77,7 +79,14 @@ export function Sidebar({ name, email }: { name: string | null; email: string })
                   {active ? (
                     <span className="absolute -left-3 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-accent-strong" />
                   ) : null}
-                  <item.icon className={cn('h-4 w-4', active ? 'text-accent-foreground' : 'text-muted-foreground group-hover:text-foreground')} />
+                  <item.icon
+                    className={cn(
+                      'h-4 w-4',
+                      active
+                        ? 'text-accent-foreground'
+                        : 'text-muted-foreground group-hover:text-foreground',
+                    )}
+                  />
                   {item.label}
                 </Link>
               );

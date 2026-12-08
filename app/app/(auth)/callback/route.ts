@@ -13,16 +13,16 @@ export async function GET(request: NextRequest) {
   const next = safeNext(searchParams.get('next'));
 
   if (error) {
-    return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(error)}`,
-    );
+    return NextResponse.redirect(`${origin}/login?error=${encodeURIComponent(error)}`);
   }
 
   if (code) {
     const supabase = createClient();
     const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
     if (!exchangeError) {
-      return NextResponse.redirect(`${origin}${next === '/dashboard' ? '/dashboard/onboarding' : next}`);
+      return NextResponse.redirect(
+        `${origin}${next === '/dashboard' ? '/dashboard/onboarding' : next}`,
+      );
     }
     return NextResponse.redirect(
       `${origin}/login?error=${encodeURIComponent(exchangeError.message)}`,

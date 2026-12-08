@@ -23,12 +23,12 @@ export default async function ApplicationsPage() {
     .order('updated_at', { ascending: false })
     .limit(300);
 
-  const applications = ((data ?? []) as Array<Application & { jobs: Application['job']; matches: Application['match'] }>).map(
-    (row) => {
-      const { jobs, matches, ...rest } = row;
-      return { ...rest, job: jobs, match: matches } as Application;
-    },
-  );
+  const applications = (
+    (data ?? []) as Array<Application & { jobs: Application['job']; matches: Application['match'] }>
+  ).map((row) => {
+    const { jobs, matches, ...rest } = row;
+    return { ...rest, job: jobs, match: matches } as Application;
+  });
 
   const pending = applications.filter(
     (application) => application.status === 'draft' || application.status === 'pending_approval',
@@ -65,10 +65,7 @@ export default async function ApplicationsPage() {
           <CardContent className="flex flex-col items-center gap-3 p-14 text-center">
             <div className="flex -space-x-2">
               {[0, 1, 2].map((index) => (
-                <span
-                  key={index}
-                  className="h-8 w-8 rounded-full border-2 border-card bg-muted"
-                />
+                <span key={index} className="h-8 w-8 rounded-full border-2 border-card bg-muted" />
               ))}
             </div>
             <p className="mt-2 font-display text-2xl tracking-tight">Nothing on the board</p>

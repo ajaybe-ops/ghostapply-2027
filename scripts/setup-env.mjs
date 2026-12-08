@@ -78,12 +78,14 @@ async function ask(label, value, fallback = '') {
   return answer || fallback;
 }
 
-let supabaseUrl =
-  flag('url') ?? current.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? '';
+let supabaseUrl = flag('url') ?? current.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? '';
 let anonKey =
   flag('anon-key') ?? current.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.SUPABASE_ANON_KEY ?? '';
 let serviceKey =
-  flag('service-key') ?? current.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
+  flag('service-key') ??
+  current.SUPABASE_SERVICE_ROLE_KEY ??
+  process.env.SUPABASE_SERVICE_ROLE_KEY ??
+  '';
 
 const workerSecret = isPlaceholder(current.WORKER_SHARED_SECRET)
   ? secret()

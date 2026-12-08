@@ -55,32 +55,34 @@ export default async function DashboardPage() {
     .maybeSingle();
   if (!profile?.onboarding_complete) redirect('/dashboard/onboarding');
 
-  const [{ data: stats }, { count: matchCount }, { data: topMatches }, { data: recentApps }, { data: allApps }] =
-    await Promise.all([
-      supabase.from('application_stats').select('*').eq('user_id', user.id).maybeSingle(),
-      supabase
-        .from('matches')
-        .select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .gte('score', 70),
-      supabase
-        .from('matches')
-        .select('*, jobs(*)')
-        .eq('user_id', user.id)
-        .gte('score', 70)
-        .order('score', { ascending: false })
-        .limit(4),
-      supabase
-        .from('applications')
-        .select('*, jobs(*)')
-        .eq('user_id', user.id)
-        .order('updated_at', { ascending: false })
-        .limit(6),
-      supabase
-        .from('applications')
-        .select('status, created_at, applied_at')
-        .eq('user_id', user.id),
-    ]);
+  const [
+    { data: stats },
+    { count: matchCount },
+    { data: topMatches },
+    { data: recentApps },
+    { data: allApps },
+  ] = await Promise.all([
+    supabase.from('application_stats').select('*').eq('user_id', user.id).maybeSingle(),
+    supabase
+      .from('matches')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .gte('score', 70),
+    supabase
+      .from('matches')
+      .select('*, jobs(*)')
+      .eq('user_id', user.id)
+      .gte('score', 70)
+      .order('score', { ascending: false })
+      .limit(4),
+    supabase
+      .from('applications')
+      .select('*, jobs(*)')
+      .eq('user_id', user.id)
+      .order('updated_at', { ascending: false })
+      .limit(6),
+    supabase.from('applications').select('status, created_at, applied_at').eq('user_id', user.id),
+  ]);
 
   const applied = Number(stats?.applied ?? 0);
   const interviews = Number(stats?.interviews ?? 0);
@@ -241,7 +243,10 @@ export default async function DashboardPage() {
                         {match.job?.location ? ` · ${match.job.location}` : ''}
                       </p>
                     </div>
-                    <Badge tone={match.score >= 85 ? 'success' : 'info'} className="shrink-0 tabular">
+                    <Badge
+                      tone={match.score >= 85 ? 'success' : 'info'}
+                      className="shrink-0 tabular"
+                    >
                       {Math.round(match.score)}%
                     </Badge>
                   </div>
@@ -286,9 +291,7 @@ export default async function DashboardPage() {
               <TableBody>
                 {applications.map((application) => (
                   <TableRow key={application.id}>
-                    <TableCell className="font-medium">
-                      {application.jobs?.title ?? '—'}
-                    </TableCell>
+                    <TableCell className="font-medium">{application.jobs?.title ?? '—'}</TableCell>
                     <TableCell className="text-muted-foreground">
                       {application.jobs?.company ?? '—'}
                     </TableCell>

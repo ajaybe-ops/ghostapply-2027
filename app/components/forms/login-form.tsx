@@ -106,7 +106,10 @@ export function LoginForm({ next }: { next?: string }) {
 
       <p className="mt-5 text-center text-[13px] text-muted-foreground">
         No account?{' '}
-        <Link href="/signup" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/signup"
+          className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+        >
           Create one free
         </Link>
       </p>

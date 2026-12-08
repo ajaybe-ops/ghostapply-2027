@@ -14,6 +14,20 @@ describe('safeNext', () => {
     expect(safeNext('//evil.example')).toBe('/dashboard');
   });
 
+  it('rejects backslash redirects browsers would normalise', () => {
+    expect(safeNext('/\\evil.example')).toBe('/dashboard');
+    expect(safeNext('/\\/evil.example')).toBe('/dashboard');
+  });
+
+  it('rejects control characters used to smuggle an authority', () => {
+    expect(safeNext('/\t/evil.example')).toBe('/dashboard');
+    expect(safeNext('/dashboard\u0000')).toBe('/dashboard');
+  });
+
+  it('keeps the query string and hash of an internal path', () => {
+    expect(safeNext('/dashboard/jobs?q=python#top')).toBe('/dashboard/jobs?q=python#top');
+  });
+
   it('rejects javascript: payloads', () => {
     expect(safeNext('javascript:alert(1)')).toBe('/dashboard');
   });
