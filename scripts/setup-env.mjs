@@ -181,6 +181,10 @@ Remaining one-time step:
   2. pnpm dev   →   http://localhost:3000
 
 Add AI/email keys to worker/.env whenever you want generation and digests.
+
+Prefer a real URL over localhost?
+  pnpm domain:add        → http://ghostapply.local:3000
+  pnpm dev --tunnel      → public https://…trycloudflare.com
 `);
 } else {
   console.log(`

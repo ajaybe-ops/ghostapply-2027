@@ -11,6 +11,9 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "tunnel": "node scripts/tunnel.mjs",
+    "domain:add": "node scripts/domain.mjs add",
+    "domain:remove": "node scripts/domain.mjs remove",
     "dev:web": "pnpm --filter @ghostapply/web dev",
     "dev:worker": "cd worker && python -m uvicorn app.main:app --reload --reload-dir app --port 8001",
     "setup:env": "node scripts/setup-env.mjs",

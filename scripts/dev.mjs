@@ -2,7 +2,8 @@
 /**
  * One-command local development: Next.js + FastAPI together.
  *
- *   pnpm dev
+ *   pnpm dev              → http://localhost:3000
+ *   pnpm dev --tunnel     → also prints a public https://…trycloudflare.com URL
  *
  * - Prefers `worker/.venv`, otherwise falls back to `python` on PATH.
  * - Refuses to start if :3000 or :8001 is already taken, and tells you which
@@ -10,14 +11,40 @@
  * - Ctrl+C stops both children, including grandchildren on Windows.
  */
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import net from 'node:net';
+import os from 'node:os';
 import path from 'node:path';
 
 const root = process.cwd();
 const isWindows = process.platform === 'win32';
 const WEB_PORT = 3000;
 const WORKER_PORT = 8001;
+const wantsTunnel = process.argv.includes('--tunnel');
+
+/** First non-loopback IPv4 address, so phones on the same Wi-Fi can connect. */
+function lanAddress() {
+  for (const interfaces of Object.values(os.networkInterfaces())) {
+    for (const entry of interfaces ?? []) {
+      if (entry.family === 'IPv4' && !entry.internal) return entry.address;
+    }
+  }
+  return null;
+}
+
+/** True when the OS hosts file already maps the GhostApply domain. */
+function hasLocalDomain(name = 'ghostapply.local') {
+  try {
+    const hosts = isWindows
+      ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'drivers', 'etc', 'hosts')
+      : '/etc/hosts';
+    return readFileSync(hosts, 'utf8')
+      .split(/\r?\n/)
+      .some((line) => line.trim().split(/\s+/).slice(1).includes(name));
+  } catch {
+    return false;
+  }
+}
 
 function pythonBinary() {
   const venv = isWindows
@@ -69,6 +96,48 @@ function run(name, command, args, options = {}) {
   return child;
 }
 
+function startTunnel() {
+  // Cloudflare quick tunnels need no account and give a public HTTPS origin.
+  // They are intentionally ephemeral: the URL dies with this process.
+  const args = [
+    'dlx',
+    'cloudflared@latest',
+    'tunnel',
+    '--url',
+    `http://localhost:${WEB_PORT}`,
+    '--no-autoupdate',
+  ];
+  const [file, fileArgs] = isWindows
+    ? [['pnpm', ...args].map(quoteWinArg).join(' '), []]
+    : ['pnpm', args];
+  const child = spawn(file, fileArgs, {
+    cwd: root,
+    shell: isWindows,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let announced = false;
+  const scan = (chunk) => {
+    const text = chunk.toString();
+    const match = text.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
+    if (match && !announced) {
+      announced = true;
+      console.log('');
+      console.log(`[dev] public ${match[0]}`);
+      console.log('[dev]        shareable while this command runs — no account needed');
+      console.log('');
+    }
+    if (/\b(ERR|FTL)\b/.test(text)) process.stderr.write(`[tunnel] ${text}`);
+  };
+  child.stdout.on('data', scan);
+  child.stderr.on('data', scan);
+  child.on('error', (error) => console.error(`[dev] could not start tunnel: ${error.message}`));
+  // A dead tunnel must not take the local servers down with it.
+  child.on('exit', (code) => {
+    if (!shuttingDown) console.warn(`[dev] tunnel exited with code ${code}`);
+  });
+  children.push({ name: 'tunnel', child });
+}
+
 function killTree(child) {
   if (child.exitCode !== null || child.signalCode !== null) return;
   if (isWindows && child.pid) {
@@ -94,10 +163,7 @@ process.on('SIGINT', () => shutdown(0));
 process.on('SIGTERM', () => shutdown(0));
 process.on('SIGBREAK', () => shutdown(0));
 
-const [webFree, workerFree] = await Promise.all([
-  portIsFree(WEB_PORT),
-  portIsFree(WORKER_PORT),
-]);
+const [webFree, workerFree] = await Promise.all([portIsFree(WEB_PORT), portIsFree(WORKER_PORT)]);
 
 if (!webFree) {
   console.error(
@@ -132,7 +198,14 @@ if (missing.length > 0) {
 }
 
 console.log(`[dev] web    http://localhost:${WEB_PORT}`);
+if (hasLocalDomain())
+  console.log(`[dev]        http://ghostapply.local:${WEB_PORT}   (custom local domain)`);
+const lan = lanAddress();
+if (lan) console.log(`[dev]        http://${lan}:${WEB_PORT}   (same Wi-Fi)`);
+if (!wantsTunnel) console.log('[dev] public  pnpm dev --tunnel   for a shareable https URL');
 run('web', 'pnpm', ['--filter', '@ghostapply/web', 'dev']);
+
+if (wantsTunnel) startTunnel();
 
 console.log(`[dev] worker http://127.0.0.1:${WORKER_PORT}`);
 // Run from worker/ so it picks up worker/.env (see worker/app/core/config.py),
@@ -140,6 +213,15 @@ console.log(`[dev] worker http://127.0.0.1:${WORKER_PORT}`);
 run(
   'worker',
   pythonBinary(),
-  ['-m', 'uvicorn', 'app.main:app', '--reload', '--reload-dir', 'app', '--port', String(WORKER_PORT)],
+  [
+    '-m',
+    'uvicorn',
+    'app.main:app',
+    '--reload',
+    '--reload-dir',
+    'app',
+    '--port',
+    String(WORKER_PORT),
+  ],
   { cwd: path.join(root, 'worker') },
 );
