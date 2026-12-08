@@ -69,8 +69,11 @@
     @apply bg-accent text-accent-foreground;
   }
 
+  /* Keyboard focus must stay visible. Components add their own rings; this is
+     the fallback for plain links, cards and nav items. */
   :focus-visible {
-    outline: none;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   /* Subdued, theme-aware scrollbars. */

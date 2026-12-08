@@ -74,7 +74,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
       </aside>
 
-      <main className="relative flex flex-col bg-background">
+      <main id="main" tabIndex={-1} className="relative flex flex-col bg-background">
         <div className="flex h-16 items-center justify-between px-5 sm:px-8 lg:px-10">
           <Link href="/" className="flex items-center gap-2.5 lg:invisible">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground">

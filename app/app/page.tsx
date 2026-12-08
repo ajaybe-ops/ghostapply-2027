@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'A zero-cost, self-hosted job pipeline. Scrape six free boards, score every role against your resume, draft honest applications and submit only what you approve.',
   // The app itself stays out of search results; the landing page is the shop window.
   robots: { index: true, follow: true },
+  alternates: { canonical: '/' },
 };
 
 const SOURCES = ['Remotive', 'Remote OK', 'Arbeitnow', 'Himalayas', 'Jobicy', 'We Work Remotely'];
@@ -151,7 +152,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main>
+      <main id="main" tabIndex={-1}>
         {/* -------------------------------------------------------------- */}
         {/* Hero                                                           */}
         {/* -------------------------------------------------------------- */}
