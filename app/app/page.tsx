@@ -326,7 +326,7 @@ export default function LandingPage() {
                 reading from
               </span>
               {SOURCES.map((source) => (
-                <span key={source} className="text-[13px] font-medium text-muted-foreground/80">
+                <span key={source} className="text-[13px] font-medium text-muted-foreground">
                   {source}
                 </span>
               ))}
@@ -368,7 +368,7 @@ export default function LandingPage() {
                 <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
                   {step.body}
                 </p>
-                <p className="mt-6 border-t border-border/70 pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
+                <p className="mt-6 border-t border-border/70 pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                   {step.note}
                 </p>
               </li>
@@ -463,7 +463,7 @@ export default function LandingPage() {
                     <p className="hidden truncate font-mono text-[11px] text-muted-foreground sm:block">
                       {limit}
                     </p>
-                    <span className="text-right font-mono text-[12px] tabular text-accent-strong">
+                    <span className="text-right font-mono text-[12px] tabular text-emerald-700 dark:text-emerald-400">
                       $0
                     </span>
                   </li>
@@ -493,7 +493,7 @@ export default function LandingPage() {
         >
           <div className="container grid gap-12 py-20 lg:grid-cols-[1fr_0.9fr] lg:py-24">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary-foreground/50">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary-foreground/70">
                 Guardrails
               </p>
               <h2 className="mt-4 text-balance font-display text-4xl leading-[1.02] tracking-tight sm:text-5xl">

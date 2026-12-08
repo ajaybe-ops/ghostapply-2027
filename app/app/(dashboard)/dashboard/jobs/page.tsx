@@ -194,7 +194,7 @@ export default async function JobsPage({
                         </span>
                       </p>
 
-                      <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-muted-foreground/80">
+                      <p className="mt-2 max-w-3xl text-[12px] leading-relaxed text-muted-foreground">
                         {truncate(job.description, 220)}
                       </p>
 

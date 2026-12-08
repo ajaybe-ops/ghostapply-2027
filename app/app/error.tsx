@@ -31,7 +31,7 @@ export default function GlobalError({
           {error.message || 'An unexpected error occurred while rendering this page.'}
         </p>
         {error.digest ? (
-          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70">
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             digest {error.digest}
           </p>
         ) : null}

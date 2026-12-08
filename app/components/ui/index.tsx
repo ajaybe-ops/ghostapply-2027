@@ -119,7 +119,7 @@ export function Badge({ className, tone, dot, children, ...props }: BadgeProps) 
 /* Inputs                                                                     */
 /* -------------------------------------------------------------------------- */
 const field =
-  'w-full rounded-xl border border-input bg-card text-sm shadow-soft transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-xl border border-input bg-card text-sm shadow-soft transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-60';
 
 export const Input = React.forwardRef<
   HTMLInputElement,

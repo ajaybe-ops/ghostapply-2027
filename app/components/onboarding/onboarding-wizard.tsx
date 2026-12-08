@@ -174,7 +174,7 @@ export function OnboardingWizard({
             />
             <p
               className={`mt-2 font-mono text-[9px] uppercase tracking-[0.14em] ${
-                index + 1 <= step ? 'text-foreground' : 'text-muted-foreground/70'
+                index + 1 <= step ? 'text-foreground' : 'text-muted-foreground'
               }`}
             >
               0{index + 1} · {label}

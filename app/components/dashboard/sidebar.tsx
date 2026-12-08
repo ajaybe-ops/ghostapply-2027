@@ -59,7 +59,7 @@ export function Sidebar({ name, email }: { name: string | null; email: string })
         </div>
 
         <nav className="flex flex-1 flex-col px-3 py-5">
-          <p className="px-3 pb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground/70">
+          <p className="px-3 pb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
             Workspace
           </p>
           <div className="space-y-0.5">

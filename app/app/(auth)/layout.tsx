@@ -22,12 +22,12 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             </span>
             <span className="text-[13px] font-medium tracking-tight">
               GhostApply
-              <span className="ml-1 font-mono text-[10px] text-primary-foreground/50">2027</span>
+              <span className="ml-1 font-mono text-[10px] text-primary-foreground/70">2027</span>
             </span>
           </Link>
 
           <div className="my-auto max-w-md py-16">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-foreground/40">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-foreground/65">
               Your own pipeline
             </p>
             <h1 className="mt-5 text-balance font-display text-[clamp(2.6rem,4.4vw,3.9rem)] leading-[0.94] tracking-tightest">
@@ -59,14 +59,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </div>
 
           <div className="relative flex items-center justify-between gap-4 border-t border-white/10 pt-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary-foreground/35">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary-foreground/65">
               Self-hosted · $0 / month
             </p>
             <a
               href="https://github.com/ajaybe-ops/ghostapply-2027"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] text-primary-foreground/50 transition-colors hover:text-primary-foreground"
+              className="inline-flex items-center gap-1 text-[11px] text-primary-foreground/65 transition-colors hover:text-primary-foreground"
             >
               Source <ArrowUpRight className="h-3 w-3" />
             </a>

@@ -120,7 +120,7 @@ export function ApplicationsBoard({ initial }: { initial: Application[] }) {
 
             <div className="space-y-2">
               {columnItems.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border/80 py-6 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/60">
+                <p className="rounded-lg border border-dashed border-border/80 py-6 text-center font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
                   empty
                 </p>
               ) : null}
