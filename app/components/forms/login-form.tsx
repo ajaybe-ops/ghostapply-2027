@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
-import { isSupabaseConfigured } from '@/lib/config';
+import { isSupabaseConfigured, supabaseSetupMessage } from '@/lib/config';
 import { safeNext } from '@/lib/utils';
 import { Alert, Button, Input, Label } from '@/components/ui';
 
@@ -20,7 +20,7 @@ export function LoginForm({ next }: { next?: string }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!configured) {
-      toast.error('Supabase is not configured yet. Run `pnpm setup:env`, then restart.');
+      toast.error(supabaseSetupMessage());
       return;
     }
     setBusy(true);
@@ -48,12 +48,7 @@ export function LoginForm({ next }: { next?: string }) {
       {!configured ? (
         <div className="mt-6">
           <Alert title="Supabase is not configured" tone="warning">
-            Run{' '}
-            <code className="rounded bg-black/10 px-1 py-0.5 font-mono text-[11px] dark:bg-white/10">
-              pnpm setup:env
-            </code>
-            , add your project URL and keys, then restart the dev server. The README quick start
-            walks through it.
+            {supabaseSetupMessage()}
           </Alert>
         </div>
       ) : null}

@@ -18,6 +18,18 @@ Target topology:
 
 ## 1. Supabase
 
+> **Fastest path (what the live deployment uses).** Vercel's Marketplace can create the
+> free project and inject `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and
+> `SUPABASE_SERVICE_ROLE_KEY` into Production and Preview:
+>
+> ```bash
+> vercel integration add supabase --billing-plan free --meta region=iad1
+> ```
+>
+> Accept the Marketplace terms in the browser when prompted, then run the migration in
+> step 2 and set the URLs in step 5. Billing stays on the Supabase Free plan ($0/month).
+> The manual path below produces the same configuration.
+
 1. **New project** → choose the free plan → pick a region near Render (e.g. Frankfurt).
 2. **SQL Editor** → paste `supabase/migrations/0001_init.sql` → **Run**.
    - Creates enums, tables, indexes, `vector(768)`, RLS policies, the private `resumes` bucket,
@@ -29,8 +41,8 @@ Target topology:
    - `service_role` secret (server only)
 5. **Authentication → URL Configuration**:
    - Site URL: `https://YOUR-APP.vercel.app`
-   - Redirect URLs: `https://YOUR-APP.vercel.app/callback`
-   - For local development also add `http://localhost:3000/callback`.
+   - Redirect URLs: `https://YOUR-APP.vercel.app/**`, plus `http://localhost:3000/**` and
+     `http://ghostapply.local:3000/**` for local development (`/**` covers `/callback`).
 6. **Authentication → Providers → Email**: keep “Confirm email” on. Supabase's built-in SMTP is
    rate-limited; for production, configure custom SMTP under **Authentication → Emails**.
 
@@ -38,6 +50,10 @@ Target topology:
 > the REST API every 3 days.
 
 ## 2. Render (worker)
+
+> Deploying only the web app is a valid starting point: `/api/resume/parse` falls back to a
+> conservative local extractor, so a new user can still finish onboarding. Scraping, matching,
+> draft generation and reply sync need this worker.
 
 1. Push this repository to GitHub (private is fine).
 2. Render Dashboard → **New → Blueprint** → select the repo.

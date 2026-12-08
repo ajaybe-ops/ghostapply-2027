@@ -15,9 +15,13 @@
   </a>
 </p>
 
-**Live:** <https://ghostapply-2027.vercel.app> — the landing and auth screens are deployed.
-Sign-in needs a free Supabase project; [Quick start](#quick-start--10-minutes) has the three
-values. The deployed `/api/health` reports exactly what is still missing.
+**Live:** <https://ghostapply-2027.vercel.app> — landing, auth and onboarding run against a
+free Supabase project provisioned through the Vercel Marketplace. `/api/health` reports what
+this deployment is missing; today that is the Python worker (job scraping, matching and draft
+generation). Onboarding still works without it through a conservative local parser.
+
+To stand up your own copy, [Quick start](#quick-start--10-minutes) has the three values, or
+provision Supabase in one command with the [deployment guide](docs/DEPLOY.md).
 
 GhostApply scrapes six free job boards, scores every listing against your resume, drafts a
 tailored cover letter using _only facts from your resume_, and submits applications through

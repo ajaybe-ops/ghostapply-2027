@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import type { ParsedResume } from '@ghostapply/shared';
 import { callWorker } from '@/lib/worker';
+import { heuristicParseResume } from '@/lib/resume-heuristic';
 import { fail, getSessionUser, ok } from '@/lib/api';
 
 export const runtime = 'nodejs';
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
   }
 
   let parsed: ParsedResume;
+  let parser: 'worker' | 'local' = 'worker';
   try {
     const response = await callWorker<{ ok: boolean; parsed: ParsedResume }>('/v1/resume/parse', {
       text,
@@ -66,10 +68,13 @@ export async function POST(request: NextRequest) {
     });
     parsed = response.parsed;
   } catch (error) {
-    return fail(
-      `Resume parser unavailable: ${error instanceof Error ? error.message : 'worker error'}`,
-      502,
+    // A Vercel-only deployment has no Python worker. Fall back to conservative
+    // local extraction so onboarding still completes; never invent experience.
+    console.warn(
+      `Resume worker unavailable (${error instanceof Error ? error.message : 'error'}); using local extraction`,
     );
+    parsed = heuristicParseResume(text);
+    parser = 'local';
   }
 
   const path = `${user.id}/original/${Date.now()}-${safeFilename(file.name)}`;
@@ -114,5 +119,5 @@ export async function POST(request: NextRequest) {
     await supabase.from('profiles').update(patch).eq('id', user.id);
   }
 
-  return ok({ resume_id: data.id as string, parsed });
+  return ok({ resume_id: data.id as string, parsed, parser });
 }
