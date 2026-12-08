@@ -70,8 +70,16 @@ Target topology:
 
 1. **Add New → Project** → import the repo.
 2. **Root Directory:** `app`
-3. Framework preset: Next.js (auto-detected). Build command `pnpm build`, install `pnpm install`.
-4. Environment variables (Production + Preview):
+3. Enable **Include source files outside of the Root Directory** (the app imports
+   `packages/shared` and the pnpm lockfile lives at the repo root).
+4. Framework preset: Next.js (auto-detected). Override the commands:
+   - Install command: `pnpm -C .. install --frozen-lockfile`
+   - Build command: `pnpm run build`
+
+   > A plain `pnpm install` inside `app/` fails with "Headless installation requires a
+   > pnpm-lock.yaml file" because the lockfile is one level up. `-C ..` fixes it, and the
+   > source-files setting makes Vercel upload that lockfile plus `packages/shared`.
+5. Environment variables (Production + Preview):
 
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
@@ -85,9 +93,31 @@ Target topology:
    NEXT_PUBLIC_APP_URL=https://YOUR-APP.vercel.app
    ```
 
-5. Deploy, then update the Supabase Site URL / redirect URLs with the real domain.
-6. Visit `/api/health`; it reports missing env vars, worker reachability and configured
+6. Deploy, then update the Supabase Site URL / redirect URLs with the real domain.
+7. Visit `/api/health`; it reports missing env vars, worker reachability and configured
    integrations.
+
+### Deploy from the CLI (already linked)
+
+```bash
+npm install --global vercel@latest
+vercel login
+vercel link --repo            # once, from the repo root
+vercel deploy --prod          # run from the repo root, not from app/
+```
+
+Run CLI deploys from the **repo root**. Deploying from `app/` uploads only that folder, so
+Vercel cannot find `pnpm-lock.yaml` or `packages/shared` and the install step fails.
+
+The project for this repository already has:
+
+| Setting | Value |
+| --- | --- |
+| Root Directory | `app` |
+| Include files outside root | on |
+| Install Command | `pnpm -C .. install --frozen-lockfile` |
+| Build Command | `pnpm run build` |
+| Deployment Protection | off (public production URL) |
 
 > Vercel Hobby allows 2 cron jobs, once per day. This project does **not** use Vercel Cron for
 > the scrape; GitHub Actions does it every 6 hours. `/api/cron/scrape` and `/api/cron/digest`

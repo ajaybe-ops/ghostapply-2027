@@ -15,6 +15,10 @@
   </a>
 </p>
 
+**Live:** <https://ghostapply-2027.vercel.app> — the landing and auth screens are deployed.
+Sign-in needs a free Supabase project; [Quick start](#quick-start--10-minutes) has the three
+values. The deployed `/api/health` reports exactly what is still missing.
+
 GhostApply scrapes six free job boards, scores every listing against your resume, drafts a
 tailored cover letter using _only facts from your resume_, and submits applications through
 three tiers — with human approval on by default. It tracks replies over IMAP and feeds
