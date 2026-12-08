@@ -32,17 +32,18 @@ function lanAddress() {
   return null;
 }
 
-/** True when the OS hosts file already maps the GhostApply domain. */
-function hasLocalDomain(name = 'ghostapply.local') {
+/** Hostname added by `pnpm domain:add`, or null when it has not been run. */
+function localDomain() {
   try {
     const hosts = isWindows
       ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'drivers', 'etc', 'hosts')
       : '/etc/hosts';
-    return readFileSync(hosts, 'utf8')
+    const entry = readFileSync(hosts, 'utf8')
       .split(/\r?\n/)
-      .some((line) => line.trim().split(/\s+/).slice(1).includes(name));
+      .find((line) => line.includes('# GhostApply 2027'));
+    return entry ? entry.trim().split(/\s+/)[1] : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -198,8 +199,8 @@ if (missing.length > 0) {
 }
 
 console.log(`[dev] web    http://localhost:${WEB_PORT}`);
-if (hasLocalDomain())
-  console.log(`[dev]        http://ghostapply.local:${WEB_PORT}   (custom local domain)`);
+const domain = localDomain();
+if (domain) console.log(`[dev]        http://${domain}:${WEB_PORT}   (custom local domain)`);
 const lan = lanAddress();
 if (lan) console.log(`[dev]        http://${lan}:${WEB_PORT}   (same Wi-Fi)`);
 if (!wantsTunnel) console.log('[dev] public  pnpm dev --tunnel   for a shareable https URL');
