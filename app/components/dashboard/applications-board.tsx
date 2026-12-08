@@ -111,7 +111,7 @@ export function ApplicationsBoard({ initial }: { initial: Application[] }) {
             <div className="mb-2 flex items-center justify-between px-1.5 py-1.5">
               <div className="flex items-center gap-2">
                 <span className={`h-1.5 w-1.5 rounded-full ${DOT[tone] ?? DOT.default}`} />
-                <h3 className="text-[12px] font-semibold tracking-tight">{column.label}</h3>
+                <h2 className="text-[12px] font-semibold tracking-tight">{column.label}</h2>
               </div>
               <span className="font-mono text-[10px] tabular text-muted-foreground">
                 {String(columnItems.length).padStart(2, '0')}

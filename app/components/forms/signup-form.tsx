@@ -56,9 +56,9 @@ export function SignupForm() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-foreground">
           <MailCheck className="h-5 w-5" />
         </span>
-        <h2 className="mt-6 font-display text-3xl leading-tight tracking-tight">
+        <h1 className="mt-6 font-display text-3xl leading-tight tracking-tight">
           Check your inbox.
-        </h2>
+        </h1>
         <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
           We sent a confirmation link to{' '}
           <strong className="font-medium text-foreground">{email}</strong>. Open it, then sign in to
@@ -76,9 +76,9 @@ export function SignupForm() {
   return (
     <div>
       <p className="eyebrow">Create account</p>
-      <h2 className="mt-3 font-display text-4xl leading-none tracking-tight">
+      <h1 className="mt-3 font-display text-4xl leading-none tracking-tight">
         Start the pipeline.
-      </h2>
+      </h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
         Free forever. One resume upload unlocks the whole loop.
       </p>

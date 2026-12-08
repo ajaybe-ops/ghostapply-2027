@@ -30,10 +30,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-foreground/65">
               Your own pipeline
             </p>
-            <h1 className="mt-5 text-balance font-display text-[clamp(2.6rem,4.4vw,3.9rem)] leading-[0.94] tracking-tightest">
+            <h2 className="mt-5 text-balance font-display text-[clamp(2.6rem,4.4vw,3.9rem)] leading-[0.94] tracking-tightest">
               Apply to fewer jobs.
               <span className="block italic text-primary-foreground/55">Get more replies.</span>
-            </h1>
+            </h2>
             <p className="mt-6 max-w-sm text-[13.5px] leading-relaxed text-primary-foreground/60">
               Everything runs in your own free Supabase project. Your resume, your credentials and
               your inbox stay yours — the worker never phones home.

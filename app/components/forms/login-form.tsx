@@ -40,7 +40,7 @@ export function LoginForm({ next }: { next?: string }) {
   return (
     <div>
       <p className="eyebrow">Account</p>
-      <h2 className="mt-3 font-display text-4xl leading-none tracking-tight">Welcome back.</h2>
+      <h1 className="mt-3 font-display text-4xl leading-none tracking-tight">Welcome back.</h1>
       <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
         Today&apos;s matches and pending approvals are waiting.
       </p>

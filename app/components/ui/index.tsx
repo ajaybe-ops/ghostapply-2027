@@ -63,7 +63,7 @@ export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDiv
   return <div className={cn('flex flex-col gap-1.5 p-6', className)} {...props} />;
 }
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={cn('text-[15px] font-semibold tracking-tight', className)} {...props} />;
+  return <h2 className={cn('text-[15px] font-semibold tracking-tight', className)} {...props} />;
 }
 export function CardDescription({
   className,
