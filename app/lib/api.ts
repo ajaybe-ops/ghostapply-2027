@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 
@@ -11,12 +12,25 @@ export function fail(message: string, status = 400, code?: string) {
   return NextResponse.json({ ok: false, error: message, code }, { status });
 }
 
-/** Returns the authenticated Supabase user or null. */
+/**
+ * Returns the authenticated Supabase user or null.
+ *
+ * Precedence matters: an explicit bearer token wins over a cookie so a native
+ * client can call the same route as the web app without a second code path.
+ * The token is verified with `getUser(token)`, which checks the JWT signature
+ * and expiry against Supabase — it is not trusted just because it is present.
+ */
 export async function getSessionUser() {
-  const supabase = createClient();
+  const authorization = headers().get('authorization');
+  const accessToken =
+    authorization?.startsWith('Bearer ') ? authorization.slice('Bearer '.length).trim() : null;
+
+  const supabase = createClient(accessToken ?? undefined);
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = accessToken
+    ? await supabase.auth.getUser(accessToken)
+    : await supabase.auth.getUser();
   return { supabase, user };
 }
 
