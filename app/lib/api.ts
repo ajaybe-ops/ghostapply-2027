@@ -22,15 +22,14 @@ export function fail(message: string, status = 400, code?: string) {
  */
 export async function getSessionUser() {
   const authorization = headers().get('authorization');
-  const accessToken =
-    authorization?.startsWith('Bearer ') ? authorization.slice('Bearer '.length).trim() : null;
+  const accessToken = authorization?.startsWith('Bearer ')
+    ? authorization.slice('Bearer '.length).trim()
+    : null;
 
   const supabase = createClient(accessToken ?? undefined);
   const {
     data: { user },
-  } = accessToken
-    ? await supabase.auth.getUser(accessToken)
-    : await supabase.auth.getUser();
+  } = accessToken ? await supabase.auth.getUser(accessToken) : await supabase.auth.getUser();
   return { supabase, user };
 }
 

@@ -21,9 +21,7 @@ export function createClient(accessToken?: string) {
   }
 
   return createServerClient(url, key, {
-    ...(accessToken
-      ? { global: { headers: { Authorization: `Bearer ${accessToken}` } } }
-      : {}),
+    ...(accessToken ? { global: { headers: { Authorization: `Bearer ${accessToken}` } } } : {}),
     cookies: {
       getAll() {
         return cookieStore.getAll();
